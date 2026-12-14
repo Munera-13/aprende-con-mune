@@ -1018,6 +1018,13 @@ p,li{font-weight:700}
 .l11s.on{border-color:var(--duo-blue);background:rgba(28,176,246,.12);box-shadow:0 4px 0 var(--duo-blue-d)}
 .pk{color:#FF8FC1;font-weight:900}
 @media (max-width:420px){.l11s{grid-template-columns:auto 1fr auto}.l11s .art{display:none}}
+/* Español solo cuando lo pides */
+.tr:not(.shown){font-size:0!important;line-height:0;display:inline-block;vertical-align:middle;cursor:pointer}
+.tr:not(.shown)::before{content:"🇪🇸 Ver en español";display:inline-block;font:900 12px/1.6 var(--f-body);color:var(--muted);background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.22);border-radius:999px;padding:1px 10px;letter-spacing:.3px}
+.tr.shown{cursor:pointer;animation:up .2s ease-out}
+.wchip .tr:not(.shown)::before{content:"🇪🇸";padding:0 6px;border-style:solid}
+.trtog{display:inline-flex;align-items:center;gap:6px}
+.trtog[aria-pressed="true"]{background:var(--duo-blue,#1CB0F6)!important;border-color:var(--duo-blue,#1CB0F6)!important;color:#fff!important;box-shadow:0 4px 0 var(--duo-blue-d,#1899D6)!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1626,7 +1633,7 @@ function route(){stopMedia();const h=location.hash.slice(1);const m=h.match(/^u(
     ({hoy:viewPath,unidades:viewUnits,palabras:viewWords,listening:viewListening,speaking:viewSpeaking,examen:viewFinal,miexamen:viewMyEx,l9:viewL9,l11:viewL11})[current]();}
   addVoiceBar();
   window.scrollTo({top:0});}
-function addVoiceBar(){if(!["listening","speaking","l11","palabras"].includes(current))return;const v=app.querySelector(".view");if(!v||v.querySelector(".vbox")||!$("#qz")===false&&$("#qz"))return;const h=v.querySelector(".acthead")||v.querySelector("h2")?.parentElement;if(!h)return;h.insertAdjacentHTML("afterend",voicePickHTML());wireVoicePick(v);}
+function addVoiceBar(){if(!["listening","speaking","l11","palabras"].includes(current))return;const v=app.querySelector(".view");if(!v||v.querySelector(".vbox")||!$("#qz")===false&&$("#qz"))return;let h=v.querySelector(".acthead")||v.querySelector("h2");if(!h)return;while(h.parentElement&&h.parentElement!==v)h=h.parentElement;h.insertAdjacentHTML("afterend",voicePickHTML());wireVoicePick(v);}
 function go(v){if(location.hash==="#"+v)route();else location.hash=v;}
 
 /* =====================================================================
@@ -1663,7 +1670,7 @@ function viewHoy(){
        <h3 style="font-size:24px;margin-top:10px">${L>=20?"Examen final":isEx?"Lesson de ejercicios":L===u.lessons[0]?"Lectura nueva: "+esc(u.title):"Comprensión y speaking"}</h3>
        <p class="muted" style="margin-top:4px;font-weight:600">${L>=20?"Listening de 30 preguntas (hoja de burbujas) y speaking test.":isEx?"Igual que en el libro: spelling, image description, synonyms y composition.":L===u.lessons[0]?"Mira el video de sinónimos y escucha la lectura con las palabras en negritas.":"Contesta preguntas de la lectura y practica en voz alta."}</p></div>
      <div class="tasks">${tasks.map(k=>taskHTML(u.id,k)).join("")}</div>
-     ${L<20?`<div><b>Negritas de la unidad</b><div class="wchips" style="margin-top:8px">${u.bold.slice(0,8).map(([en,es])=>`<span class="wchip">${esc(en)} <span>${esc(es)}</span>${sayBtn(en)}</span>`).join("")}</div></div>`:""}
+     ${L<20?`<div><b>Negritas de la unidad</b><div class="wchips" style="margin-top:8px">${u.bold.slice(0,8).map(([en,es])=>`<span class="wchip">${esc(en)} <span class="tr">${esc(es)}</span>${sayBtn(en)}</span>`).join("")}</div></div>`:""}
      <div class="row"><a class="btn" href="#u${u.id}">Ver ciclo de la unidad</a><a class="btn" href="#palabras">Tarjetas</a></div>
      <button class="btn good" id="tDone" style="width:100%;min-height:54px;font-size:17px">Terminé la página ${p} · +20 XP</button></article>`}
    <a class="panel row" href="#l9" style="justify-content:space-between;text-decoration:none;color:var(--text);border-color:var(--l5);background:linear-gradient(120deg,rgba(76,201,240,.18),rgba(28,22,60,.85))"><div style="min-width:0;flex:1"><div class="eyebrow" style="color:var(--l5)">Clase de hoy · Lesson 09</div><p style="margin-top:4px;font-weight:700">Structure (14), Image description (12) y Spelling: lo mismo que viste en Quick Learning Online.</p></div><span class="btn primary">Practicar</span></a>
@@ -1750,7 +1757,7 @@ function viewUnit(id){const u=UBY(id),pc=unitPct(id),nx=ACTS.find(a=>!actDoneQ(i
    <div class="uhero" style="--c:${u.c}"><span class="ubg" aria-hidden="true">${u.icon}</span><div class="uico">${u.icon}</div><div style="min-width:0;flex:1"><div class="eyebrow">Unit ${u.id} · Lessons ${u.lessons[0]}–${u.lessons[1]} · págs. ${u.pages[0]}–${u.pages[1]}</div><h2>${esc(u.title)}</h2><p class="muted" style="font-weight:700">${esc(u.sub)} · ${pc}% hecho</p><div class="ubar"><i style="width:${pc}%"></i></div></div></div>
    ${id===2?`<a class="panel row" href="#l9" style="justify-content:space-between;text-decoration:none;color:var(--text);border-color:var(--l5)"><div style="flex:1;min-width:0"><div class="eyebrow" style="color:var(--l5)">Lesson 09 · Quick Learning Online</div><p style="font-weight:700;margin-top:4px">Structure, Image description y Spelling de la lección.</p></div><span class="btn primary">Practicar</span></a>`:""}
    <div class="acts path">${ACTS.map((a,i)=>{const d=S.acts[actKey(id,a.k)];return`<a class="act ${d&&d.done?"done":""} ${nx&&nx.k===a.k?"next":""}" href="#u${id}-${a.k}" style="--c:${u.c};--ac:${ACOL[a.k]}"><span class="an">${d&&d.done?"✓":a.i}</span><div style="min-width:0"><b>${i+1}. ${a.t}</b><p>${esc(a.d)}</p></div><span class="st">${d&&d.done?d.best+"%":nx&&nx.k===a.k?"Sigue →":""}</span></a>`;}).join("")}</div>
-   <div class="panel"><h3 style="font-size:20px;margin-bottom:10px">Palabras en negritas</h3><div class="wchips">${u.bold.map(([en,es])=>`<span class="wchip">${esc(en)} <span>${esc(es)}</span>${sayBtn(en)}</span>`).join("")}</div></div></section>`;}
+   <div class="panel"><h3 style="font-size:20px;margin-bottom:10px">Palabras en negritas</h3><div class="wchips">${u.bold.map(([en,es])=>`<span class="wchip">${esc(en)} <span class="tr">${esc(es)}</span>${sayBtn(en)}</span>`).join("")}</div></div></section>`;}
 function viewAct(id,k){const u=UBY(id),a=ACT(k),ix=ACTS.indexOf(a);
   app.innerHTML=`<section class="view">
    <div class="actbar"><a class="btn ghost" href="#u${id}">← Unit ${id}</a><div class="steps8">${ACTS.map(x=>`<a href="#u${id}-${x.k}" class="${x.k===k?"cur":actDoneQ(id,x.k)?"ok":""}" aria-label="${x.t}"></a>`).join("")}</div></div>
@@ -1774,7 +1781,7 @@ const photoOf=(u,fi,k)=>(typeof SIMG!=="undefined"&&SIMG[u+"."+fi+"."+k])||null;
 function drawVideo(u){if(VID.u!==u.id){Object.assign(VID,{u:u.id,slides:vidSlides(u),i:0,playing:false});}
   const box=$("#abody");if(!box)return;
   if(VID.i>=VID.slides.length){box.innerHTML=`<div class="panel" style="--c:${u.c}"><div class="eyebrow">Fin del video</div><h3 style="font-size:24px;margin:4px 0 12px">Comparación final</h3>
-     <div style="display:flex;flex-direction:column;gap:8px">${u.fam.map(f=>`<div class="sent" style="--c:${u.c}"><p><b>${f.w.map(esc).join(" = ")}</b><br><span class="muted">${esc(f.es)}</span></p>${sayBtn(f.sum)}</div>`).join("")}</div></div>
+     <div style="display:flex;flex-direction:column;gap:8px">${u.fam.map(f=>`<div class="sent" style="--c:${u.c}"><p><b>${f.w.map(esc).join(" = ")}</b><br><span class="muted tr">${esc(f.es)}</span></p>${sayBtn(f.sum)}</div>`).join("")}</div></div>
      <div class="row"><button class="btn" id="vAgain">Ver otra vez</button><a class="btn primary" href="${nextAct(u.id,"video")}" style="flex:1">${nextLabel(u.id,"video")}</a></div>`;
     $("#vAgain").onclick=()=>{VID.i=0;drawVideo(u);};return;}
   const sl=VID.slides[VID.i],f=sl.f,LVN={size:"Tamaño",loud:"Volumen",force:"Fuerza",fear:"Intensidad",age:"Antigüedad",thin:"Qué tan flaco",fame:"Qué tan famoso",crowd:"Cuánta gente",up:"Subir",none:"Vacío"};
@@ -1789,7 +1796,7 @@ function drawVideo(u){if(VID.u!==u.id){Object.assign(VID,{u:u.id,slides:vidSlide
      <div class="vbar"><i style="width:${(VID.i+1)/VID.slides.length*100}%"></i></div></div>
    ${meter}<div class="vctrl"><button class="btn" id="vPrev" aria-label="Anterior">⏮</button><button class="btn primary" id="vPlay">${VID.playing?"❚❚ Pausa":"▶ Play"}</button><button class="btn" id="vNext" aria-label="Siguiente">⏭</button><button class="btn ghost" id="vRate">${VID.rate}x</button><button class="btn ghost" id="vCC" aria-pressed="${VID.cc}">CC</button></div>
    <div class="chips" style="flex-wrap:wrap">${u.fam.map((x,fi)=>`<button class="chip" style="--c:${u.c}" data-fi="${fi}" aria-pressed="${fi===sl.fi}">${esc(x.w[0])}</button>`).join("")}</div>
-   <div class="panel" style="--c:${u.c}"><div class="row nowrap" style="gap:10px"><div style="flex:1;min-width:0"><b>${f.w.map(esc).join(" · ")}</b> <span class="muted">= ${esc(f.es)}</span><p class="muted" style="margin-top:4px;font-weight:600">${esc(f.note)}</p></div></div></div>`;
+   <div class="panel" style="--c:${u.c}"><div class="row nowrap" style="gap:10px"><div style="flex:1;min-width:0"><b>${f.w.map(esc).join(" · ")}</b> <span class="muted">= <span class="tr">${esc(f.es)}</span></span><p class="muted" style="margin-top:4px;font-weight:600">${esc(f.note)}</p></div></div></div>`;
   $("#vPlay").onclick=()=>{if(VID.playing){VID.playing=false;VID.tok++;hush();drawVideo(u);}else vidPlay(u);};
   $("#vPrev").onclick=()=>{VID.i=Math.max(0,VID.i-1);vidJump(u);};
   $("#vNext").onclick=()=>{VID.i=Math.min(VID.slides.length,VID.i+1);vidJump(u);};
@@ -1859,7 +1866,7 @@ function drawSpellSet(u){const box=$("#abody");if(!box)return;
     <div class="spgrid"><div class="sprows">${SPS.rows.map((r,ri)=>`<div class="sprow ${ri===SPS.act&&!SPS.graded?"act":""} ${SPS.graded?(r.ok?"g":"b"):""}" data-row="${ri}">
        <b class="spn">${ri+1}.</b>${sayBtn(r.w,"palabra "+(ri+1))}<button class="exbtn" data-say="${esc(r.ex)}">🔊 EXAMPLE</button>
        <div class="spboxes">${r.box.map((b,bi)=>{const ch=b?SPS.groups[b.g].tiles[b.t].ch:"";const cls=SPS.graded?(ch===r.w[bi]?"okc":"badc"):"";const ld=!SPS.graded&&SPS.last===ri+":"+bi?"landed":"";return`<button class="tslot ${b?"f":""} ${cls} ${ld}" style="--i:${bi}" data-row="${ri}" data-b="${bi}" aria-label="Palabra ${ri+1}, letra ${bi+1}">${b?chS(ch):""}</button>`;}).join("")}</div>
-       ${SPS.graded&&!r.ok?`<div class="spfix">✓ <b class="mono">${esc(r.w)}</b> · ${esc(r.es)}</div>`:SPS.graded?`<div class="spfix ok">${esc(r.es)}</div>`:""}</div>`).join("")}</div>
+       ${SPS.graded&&!r.ok?`<div class="spfix">✓ <b class="mono">${esc(r.w)}</b> · <span class="tr">${esc(r.es)}</span></div>`:SPS.graded?`<div class="spfix ok">${esc(r.es)}</div>`:""}</div>`).join("")}</div>
      <div class="spgroups">${SPS.groups.map((g,gi)=>`<div class="ttiles spg">${(SPS.hint?[...g.tiles.keys()]:g.order).map(ti=>{const t=g.tiles[ti];return`<button class="ttile ${t.used?"used":""} ${t.ch===" "?"sp":""}" data-g="${gi}" data-t="${ti}" ${SPS.graded?"disabled":""}>${chS(t.ch)}</button>`;}).join("")}</div>`).join("")}</div></div>
     <div class="row">${SPS.graded?`<button class="btn" id="spAgain">Otra ronda</button><a class="btn primary" style="flex:1" href="${nextAct(u.id,"spelling")}">${nextLabel(u.id,"spelling")}</a>`
       :`<button class="btn ghost" id="spHint" aria-pressed="${SPS.hint}">💡 Pista</button><button class="btn ghost" id="spClr">Borrar</button><button class="btn primary" id="spEval" style="flex:1">EVALUATE</button>`}</div>
@@ -1957,7 +1964,7 @@ function qzResult(){const box=$("#qz");const pct=Math.round(QZ.ok/QZ.list.length
 
 /* ---------- question builders ---------- */
 function spellQ(u,i,mode){const[w,es,ex]=UBY(u).spell[i];const blank=ex.replace(new RegExp("\\b"+reEsc(w)+"\\b","i"),"_____");
-  const base={key:`sp|${u}|${i}`,c:UC(u),say:w+". "+ex+". "+w+".",why:`<b>${esc(w)}</b> = ${esc(es)} · <i>${esc(ex)}</i>`,show:w,mtext:"🔊 "+esc(es)};
+  const base={key:`sp|${u}|${i}`,c:UC(u),say:w+". "+ex+". "+w+".",why:`<b>${esc(w)}</b> = <span class="tr">${esc(es)}</span> · <i>${esc(ex)}</i>`,show:w,mtext:"🔊 "+esc(es)};
   if(mode==="tiles")return{...base,type:"tiles",word:w.toLowerCase(),kind:`Spelling · Unit ${u}`,text:"Escucha la palabra y acomoda las letras en orden.",auto:true,sub:`<b>EXAMPLE:</b> ${esc(blank)}`};
   return{...base,type:"input",ans:[w],kind:`Dictado · Unit ${u}`,text:"Escucha y escribe la palabra.",sub:`<b>EXAMPLE:</b> ${esc(blank)}`,auto:true};}
 function sceneQ(u,i){const sc=UBY(u).scenes[i],idx=shuffle([0,1,2,3]);
@@ -2067,15 +2074,15 @@ const L11Q=[
  ["How many people does the National Auditorium hold?",["Around 10,000","Around 1,000","Around 100,000","Around 500"],0,23]];
 const l11Mark=(t,ks)=>{let h=esc(t);(ks||[]).forEach(k=>{h=h.replace(new RegExp("("+reEsc(esc(k))+")","i"),'<span class="pk">$1</span>');});return h;};
 function l11Heard(i){const[t,es,,,tr,art]=L11[i];const all=[t,...tr],idx=shuffle([0,1,2]);
-  return{type:"opt",key:"l11h|"+i,c:"var(--l5)",kind:"Listening · ¿Qué oíste?",art,text:"Escucha y elige la frase exacta que oíste.",say:t,auto:true,opts:idx.map(k=>all[k]),ans:idx.indexOf(0),show:t,after:t,why:`<b>${esc(t)}</b><br>${esc(es)}`};}
+  return{type:"opt",key:"l11h|"+i,c:"var(--l5)",kind:"Listening · ¿Qué oíste?",art,text:"Escucha y elige la frase exacta que oíste.",say:t,auto:true,opts:idx.map(k=>all[k]),ans:idx.indexOf(0),show:t,after:t,why:`<b>${esc(t)}</b><br><span class="tr">${esc(es)}</span>`};}
 function l11Gap(i){const[t,es,,g,,art]=L11[i];const gap=esc(t).replace(new RegExp(reEsc(esc(g)),"i"),'<span class="gap"></span>');
-  return{type:"input",key:"l11g|"+i,c:"var(--l7)",kind:"Listening · Completa",art,text:gap,say:t,auto:true,ans:[g],show:t,after:t,why:`<b>${esc(t)}</b><br>${esc(es)}`,sub:"Escucha la frase y escribe la palabra que falta."};}
+  return{type:"input",key:"l11g|"+i,c:"var(--l7)",kind:"Listening · Completa",art,text:gap,say:t,auto:true,ans:[g],show:t,after:t,why:`<b>${esc(t)}</b><br><span class="tr">${esc(es)}</span>`,sub:"Escucha la frase y escribe la palabra que falta."};}
 function l11Comp(i){const[qq,o,a,ref]=L11Q[i],idx=shuffle(o.map((_,k)=>k));
   return{type:"opt",key:"l11c|"+i,c:"var(--l4)",kind:"Comprehension",text:esc(qq),say:qq,auto:true,opts:idx.map(k=>o[k]),ans:idx.indexOf(a),show:o[a],after:o[a],why:`En el texto (frase ${ref}): <i>${esc(L11[ref-1][0])}</i>`};}
 const L11SP=["wonders","wander","pleasant","sightseeing","gathering","landmark","skyscrapers","seismic","cathedral","ruins","galleries","schedules","languages","exciting"];
 function l11Spell(w){const i=L11.findIndex(x=>x[0].toLowerCase().includes(w.slice(0,6)));const ex=i>=0?L11[i][0]:"";const blank=ex.replace(new RegExp(reEsc(w),"i"),"_____");const v=L11V.find(x=>w.startsWith(x[0].toLowerCase().slice(0,5)));
   return{type:"tiles",key:"l11s|"+w,c:"var(--l10)",kind:"Spelling · Lesson 11",word:w,text:"Escucha la palabra y acomoda las letras en orden.",say:w+". "+ex+". "+w+".",auto:true,sub:`<b>EXAMPLE:</b> ${esc(blank)}`,show:w,why:`<b>${esc(w)}</b>${v?" = "+esc(v[1]):""} · <i>${esc(ex)}</i>`};}
-const L11R={tok:0,es:true};
+const L11R={tok:0,es:false};
 function viewL11(){
   if(QZ.ctx==="l11"&&QZ.i<QZ.list.length){app.innerHTML=`<section class="view"><div id="qz"></div></section>`;return qzDraw();}
   const b=k=>{const r=S.acts["l11:"+k];return r?` · Mejor: ${r.best}%`:"";};
@@ -2088,7 +2095,7 @@ function viewL11(){
     <button class="mode" data-m="c" style="--c:var(--l4);--ic:'❓'"><h3>Comprehension (${L11Q.length})</h3><p>Preguntas del texto: Zócalo, Torre Latino, Catedral, Auditorio.${b("c")}</p></button>
     <button class="mode" data-m="s" style="--c:var(--l10);--ic:'🔤'"><h3>Spelling (10)</h3><p>Acomoda las letras como en Quick Learning: wonders, landmark…${b("s")}</p></button>
     <button class="mode" data-m="x" style="--c:var(--accent);--ic:'⚡'"><h3>Mix de la clase (16)</h3><p>Un poco de todo, revuelto.${b("x")}</p></button></div>
-   <div class="panel"><div class="eyebrow" style="--ac:var(--l7)">Vocabulario clave</div><div class="wchips" style="margin-top:10px">${L11V.map(([en,es])=>`<span class="wchip">${esc(en)} <span>${esc(es)}</span>${sayBtn(en)}</span>`).join("")}</div></div>
+   <div class="panel"><div class="eyebrow" style="--ac:var(--l7)">Vocabulario clave</div><div class="wchips" style="margin-top:10px">${L11V.map(([en,es])=>`<span class="wchip">${esc(en)} <span class="tr">${esc(es)}</span>${sayBtn(en)}</span>`).join("")}</div></div>
    <div class="tipgrid">
     <div class="tipc"><h4>Wander ≠ wonder</h4><p><b>wander</b> (UAN-der) = pasear sin rumbo. <b>wonder</b> (UON-der) = maravilla.</p></div>
     <div class="tipc"><h4>Datos trampa</h4><p>La pista es la <b>segunda</b> más grande. El Auditorio: <b>10,000</b>. La Catedral: la más grande de <b>América</b>.</p></div>
@@ -2100,14 +2107,14 @@ function viewL11(){
 function l11Reading(){stopMedia();scrollTo(0,0);
   app.innerHTML=`<section class="view"><div class="actbar"><button class="btn ghost" id="rBack">← Lesson 11</button></div>
    <div class="acthead" style="--c:var(--l11);--ac:var(--l11)"><div class="ai">📖</div><div style="min-width:0"><div class="eyebrow">Lesson 11 · Reading</div><h2>Mexico City</h2><p>Toca una frase para oírla. Las palabras marcadas son el vocabulario clave.</p></div></div>
-   <div class="rtools"><button class="btn primary" id="rAll">▶ Escuchar todo</button><button class="btn" id="rSlow" aria-pressed="false">🐢 Lento</button><button class="btn" id="rEs" aria-pressed="${L11R.es}">Traducción</button></div>
-   <ol class="l11list ${L11R.es?"":"noes"}" id="rList">${L11.map(([t,es,ks,,,art],i)=>`<li><button class="l11s" data-i="${i}"><span class="n">${i+1}</span><span class="art">${art}</span><span class="tx"><span class="en">${l11Mark(t,ks)}</span><span class="es">${esc(es)}</span></span>${SPK_I}</button></li>`).join("")}</ol></section>`;
+   <div class="rtools"><button class="btn primary" id="rAll">▶ Escuchar todo</button><button class="btn" id="rSlow" aria-pressed="false">🐢 Lento</button></div>
+   <ol class="l11list" id="rList">${L11.map(([t,es,ks,,,art],i)=>`<li><button class="l11s" data-i="${i}"><span class="n">${i+1}</span><span class="art">${art}</span><span class="tx"><span class="en">${l11Mark(t,ks)}</span><span class="es tr">${esc(es)}</span></span>${SPK_I}</button></li>`).join("")}</ol></section>`;
   let slow=false;const list=$("#rList");
   const hl=i=>list.querySelectorAll(".l11s").forEach((x,k)=>x.classList.toggle("on",k===i));
   list.querySelectorAll(".l11s").forEach(b=>b.onclick=async()=>{const t=++L11R.tok;hush();const i=+b.dataset.i;hl(i);await speakP(L11[i][0],slow?.7:.9);if(t===L11R.tok)hl(-1);});
   $("#rAll").onclick=async()=>{const t=++L11R.tok;hush();for(let i=0;i<L11.length;i++){if(t!==L11R.tok)break;hl(i);const el=list.children[i];el.scrollIntoView({behavior:"smooth",block:"center"});await speakP(L11[i][0],slow?.7:.9);await sleep(250);}if(t===L11R.tok)hl(-1);};
   $("#rSlow").onclick=e=>{slow=!slow;e.currentTarget.setAttribute("aria-pressed",slow);};
-  $("#rEs").onclick=e=>{L11R.es=!L11R.es;e.currentTarget.setAttribute("aria-pressed",L11R.es);list.classList.toggle("noes",!L11R.es);};
+  
   $("#rBack").onclick=()=>{L11R.tok++;hush();viewL11();};}
 
 /* =====================================================================
@@ -2141,7 +2148,7 @@ function drawFams(){const us=WD.u?[UBY(WD.u)]:UNITS;
      <div class="wchips">${f.w.map(w=>`<span class="wchip">${esc(w)}${sayBtn(w)}</span>`).join("")}</div><div class="fes">${esc(f.es)}</div>
      <div class="sents">${f.s.map(s=>`<div class="sent" style="--c:${u.c}"><p>${hlWords(s,f.w)}</p>${sayBtn(s)}</div>`).join("")}</div><p class="muted" style="font-weight:600;font-size:14px">${esc(f.note)}</p></div>`)).join("")}</div>`;}
 function drawWList(){const us=WD.u?[UBY(WD.u)]:UNITS;
-  $("#wbody").innerHTML=`<div class="panel" style="padding:8px"><div class="tablewrap"><table><tr><th>English</th><th>Español</th><th>Unit</th><th></th></tr>${us.flatMap(u=>[...u.bold.map(b=>[b[0],b[1]]),...u.spell.map(s=>[s[0],s[1]])].filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i).map(([en,es])=>`<tr><td class="m"><b>${esc(en)}</b></td><td>${esc(es)}</td><td>${u.id}</td><td>${sayBtn(en)}</td></tr>`)).join("")}</table></div></div>`;}
+  $("#wbody").innerHTML=`<div class="panel" style="padding:8px"><div class="tablewrap"><table><tr><th>English</th><th>Español</th><th>Unit</th><th></th></tr>${us.flatMap(u=>[...u.bold.map(b=>[b[0],b[1]]),...u.spell.map(s=>[s[0],s[1]])].filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i).map(([en,es])=>`<tr><td class="m"><b>${esc(en)}</b></td><td><span class="tr">${esc(es)}</span></td><td>${u.id}</td><td>${sayBtn(en)}</td></tr>`)).join("")}</table></div></div>`;}
 
 /* =====================================================================
    LISTENING — práctica por modos
@@ -2319,5 +2326,12 @@ const MYF={a:"bad"};
 (function(){const b=$("#sfxBtn");if(!b)return;const draw=()=>{b.innerHTML=SFX?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';b.setAttribute("aria-label",SFX?"Silenciar efectos":"Activar efectos");};
   draw();b.onclick=()=>{SFX=!SFX;try{localStorage.setItem("ec5a-sfx",SFX?"1":"0");}catch(e){}draw();if(SFX)sfx.tap();};})();
 renderStats();route();
+/* Español escondido: se ve al tocar "Ver en español" o con el botón Traducción de cada pantalla */
+document.addEventListener("click",e=>{const t=e.target.closest(".tr");if(t){e.preventDefault();e.stopPropagation();t.classList.toggle("shown");return;}
+  const b=e.target.closest(".trtog");if(b){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);(app||document).querySelectorAll(".tr").forEach(x=>x.classList.toggle("shown",on));}},true);
+function addTrToggle(){const v=app&&app.querySelector(".view");if(!v||v.querySelector(".trtog")||!v.querySelector(".tr"))return;let h=v.querySelector(".vbox")||v.querySelector(".acthead")||v.querySelector("h2");if(!h)return;while(h.parentElement&&h.parentElement!==v)h=h.parentElement;
+  h.insertAdjacentHTML("afterend",`<div><button class="btn trtog" aria-pressed="false" type="button">🇪🇸 Traducción</button></div>`);}
+new MutationObserver(()=>{const w=$("#why");if(w&&!w.dataset.trd){w.dataset.trd=1;}addTrToggle();}).observe(document.getElementById("app"),{childList:true,subtree:false});
+
 </script>
 </body></html>
