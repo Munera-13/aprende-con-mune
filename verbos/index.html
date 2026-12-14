@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#110C28"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Verbos con Mune</title>
-<meta name="description" content="Aprende verbos en inglés con repaso espaciado, familias de sonido y pronunciación. Hecho por David Callejas Munera.">
+<meta name="description" content="Verbos y formas de hablar en inglés: repaso espaciado, familias de sonido, pronunciación y speaking. Hecho por David Callejas Munera.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
@@ -204,6 +204,23 @@ footer{text-align:center;color:var(--muted);font:600 13px var(--f-display);paddi
 .wchip .tr:not(.shown)::before{content:"🇪🇸";padding:0 6px;border-style:solid}
 .trtog{display:inline-flex;align-items:center;gap:6px}
 .trtog[aria-pressed="true"]{background:var(--duo-blue,#1CB0F6)!important;border-color:var(--duo-blue,#1CB0F6)!important;color:#fff!important;box-shadow:0 4px 0 var(--duo-blue-d,#1899D6)!important}
+.hbframes{display:flex;flex-direction:column;gap:8px}
+.hbf{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border-radius:18px;background:var(--panel);border:2px solid rgba(255,255,255,.1);box-shadow:0 4px 0 rgba(0,0,0,.3);color:var(--text)}
+.hbf small{font-weight:900;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--l7)}
+.hbf b{font:600 19px/1.3 var(--f-display)}
+.hbf.on{border-color:var(--duo-blue);background:rgba(28,176,246,.12)}
+.hbf .tr{align-self:flex-start}
+.hbneeds{display:flex;flex-wrap:wrap;gap:6px}
+.hbn{font-size:12.5px;font-weight:900;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.2);color:var(--muted)}
+.hbn.ok{background:rgba(88,204,2,.16);border:1.5px solid var(--duo-green);color:#89E219}
+.hbn.ok::before{content:"✓ "}
+.hbta{width:100%;resize:vertical;min-height:84px;background:rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;color:var(--text);font:700 17px/1.45 var(--f-body)}
+.hbta:focus{outline:none;border-color:var(--accent)}
+.hbchk{display:flex;flex-direction:column;gap:4px;font-weight:800}
+.hbchk .ok{color:#89E219}.hbchk .no{color:#FF7B7B}
+.qscn{border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);background:#000}
+.scnsvg{display:block;width:100%;height:auto}
+.scnsvg text{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -255,7 +272,7 @@ footer{text-align:center;color:var(--muted);font:600 13px var(--f-display);paddi
 <main class="wrap" id="app"></main>
 <footer class="wrap">Verbos con Mune · David Callejas Munera</footer>
 <nav class="nav" aria-label="Secciones">
- <button data-go="inicio"><span>🏠</span>Inicio</button><button data-go="repaso"><span>🔁</span>Repaso</button><button data-go="familias"><span>🎵</span>Familias</button><button data-go="habla"><span>🎤</span>Habla</button><button data-go="tabla"><span>📋</span>Tabla</button>
+ <button data-go="inicio"><span>🏠</span>Inicio</button><button data-go="repaso"><span>🔁</span>Repaso</button><button data-go="familias"><span>🎵</span>Familias</button><button data-go="hablar"><span>🗣️</span>Hablar</button><button data-go="tabla"><span>📋</span>Tabla</button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -417,6 +434,138 @@ function wireVoicePick(root){root.querySelectorAll(".vpick").forEach(sel=>{fillV
   root.querySelectorAll(".vtest").forEach(b=>b.onclick=()=>speakP("Hi! I'm Mune. Let's practice English."));}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice;setTimeout(pickVoice,800);}
 
+const SA={
+ bob:(dy=8,d=.7,b=0)=>`<animateTransform attributeName="transform" type="translate" values="0 0;0 ${-dy};0 0" dur="${d}s" begin="${b}s" repeatCount="indefinite" additive="sum"/>`,
+ rock:(a=6,d=1.2)=>`<animateTransform attributeName="transform" type="rotate" values="${-a};${a};${-a}" dur="${d}s" repeatCount="indefinite" additive="sum"/>`,
+ breathe:(k=1.05,d=2.4)=>`<animateTransform attributeName="transform" type="scale" values="1;${k};1" dur="${d}s" repeatCount="indefinite" additive="sum"/>`,
+ move:(v,d,b=0,kt)=>`<animateTransform attributeName="transform" type="translate" values="${v}" ${kt?`keyTimes="${kt}"`:""} dur="${d}s" begin="${b}s" repeatCount="indefinite" additive="sum"/>`,
+ rot:(v,d,b=0,kt)=>`<animateTransform attributeName="transform" type="rotate" values="${v}" ${kt?`keyTimes="${kt}"`:""} dur="${d}s" begin="${b}s" repeatCount="indefinite" additive="sum"/>`,
+ scale:(v,d,b=0,kt)=>`<animateTransform attributeName="transform" type="scale" values="${v}" ${kt?`keyTimes="${kt}"`:""} dur="${d}s" begin="${b}s" repeatCount="indefinite" additive="sum"/>`,
+ fade:(v,d,b=0,kt)=>`<animate attributeName="opacity" values="${v}" ${kt?`keyTimes="${kt}"`:""} dur="${d}s" begin="${b}s" repeatCount="indefinite"/>`,
+ path:(p,d,b=0)=>`<animateMotion path="${p}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/>`};
+/* emoji en (x,y), tamaño s; anim = SMIL dentro; flip = espejo */
+const E=(e,x,y,s,anim="",flip=false)=>`<g transform="translate(${x} ${y})"><g>${anim}<text font-size="${s}" text-anchor="middle" dominant-baseline="central"${flip?' transform="scale(-1 1)"':""}>${e}</text></g></g>`;
+let SKN=0;const sky=(a,b,h=300)=>{const id="sk"+(++SKN);return`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="420" height="${h}" fill="url(#${id})"/>`;};
+const cloud=(x,y,d,b=0)=>`<g opacity=".9">${SA.move(`-80 0;520 0`,d,b)}<g transform="translate(${x-440} ${y})"><ellipse cx="0" cy="0" rx="30" ry="12" fill="#fff"/><ellipse cx="-16" cy="-8" rx="16" ry="12" fill="#fff"/><ellipse cx="12" cy="-10" rx="18" ry="14" fill="#fff"/></g></g>`;
+const treeSVG=(x,y,k=1,sway=true)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-9" y="-10" width="18" height="70" rx="6" fill="#7a5233"/><g>${sway?SA.rot("-2;2;-2",4):""}<circle cx="0" cy="-30" r="38" fill="#3f9b4f"/><circle cx="-28" cy="-12" r="26" fill="#4cb35d"/><circle cx="28" cy="-14" r="28" fill="#378c46"/><circle cx="6" cy="-56" r="24" fill="#5cc46c"/></g></g>`;
+const bldg=(x,w,h,c)=>{let win="";for(let r=0;r<Math.floor((h-20)/26);r++)for(let q=0;q<Math.floor((w-10)/22);q++)win+=`<rect x="${x+10+q*22}" y="${200-h+14+r*26}" width="12" height="14" rx="2" fill="#ffe9a8" opacity="${(r+q)%3?.9:.35}"/>`;return`<rect x="${x}" y="${200-h}" width="${w}" height="${h}" fill="${c}"/>${win}`;};
+const SCN={
+ stone:()=>`${sky("#ffd9a0","#9ad5ff",170)}<rect y="150" width="420" height="58" fill="#2f8fd6"/><rect y="182" width="420" height="26" fill="#1f6fb0"/>
+  <g fill="none" stroke="#cfeaff" stroke-width="3" opacity=".7">${SA.move("0 0;-30 0;0 0",3)}<path d="M150 172 q15 -7 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></g>
+  <rect y="205" width="420" height="95" fill="#bdb3a3"/><g fill="#9e9384"><circle cx="40" cy="250" r="7"/><circle cx="90" cy="275" r="6"/><circle cx="150" cy="258" r="8"/><circle cx="215" cy="282" r="6"/><circle cx="270" cy="250" r="7"/><circle cx="335" cy="276" r="8"/><circle cx="385" cy="246" r="6"/></g>
+  ${E("☀️",360,45,44,SA.rock(8,6))}${E("🧒",95,205,96,SA.rot("0;-8;6;0",2.2,0,"0;.3;.45;1"))}
+  <path d="M130 160 Q230 30 318 176" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 9" opacity=".6"/>
+  <g>${SA.path("M130 160 Q230 30 318 176",2.2)}${SA.fade("1;1;0;0",2.2,0,"0;.85;.9;1")}<text font-size="28" text-anchor="middle" dominant-baseline="central">🪨</text></g>
+  ${E("💦",320,168,48,SA.scale("0;0;1.3;0",2.2,0,"0;.86;.93;1"))}`,
+ sheep:()=>`${sky("#cfe8ff","#f3f6ff",210)}${bldg(10,70,150,"#7d8fb3")}${bldg(90,60,120,"#9aa7c4")}${bldg(160,80,170,"#6d7fa3")}${bldg(250,70,130,"#8c9bbd")}${bldg(330,80,160,"#74869f")}
+  <rect y="200" width="420" height="100" fill="#8a8f98"/><rect y="196" width="420" height="8" fill="#c5c9cf"/>
+  ${["🧑","👩","🧔","👱‍♀️","👨‍🦱","👩‍🦰"].map((e,i)=>E(e,40+i*68,175,40,SA.bob(3,1.6,i*.3))).join("")}
+  ${[0,1.4,2.8,4.2,5.6].map((b,i)=>`<g>${SA.move("-60 0;480 0",7,b)}${E("🐑",0,245+(i%2)*24,56,SA.bob(5,.45,b),true)}</g>`).join("")}`,
+ castle:()=>`${sky("#7cc4ff","#d8f0ff",230)}${cloud(80,50,22)}${cloud(300,80,30,8)}
+  <path d="M0 230 Q110 170 210 215 T420 205 L420 300 L0 300Z" fill="#4caf50"/><path d="M0 255 Q140 215 260 250 T420 240 L420 300 L0 300Z" fill="#3c9a43"/>
+  <path d="M175 300 Q200 250 210 215" stroke="#d8c7a0" stroke-width="18" fill="none"/>
+  ${treeSVG(55,230,.7)}${treeSVG(370,222,.8)}${E("🏰",210,145,130,SA.breathe(1.02,4))}${E("👑",210,48,40,SA.bob(8,1.8))}${E("✨",160,70,26,SA.fade("0;1;0",1.6))}${E("✨",262,88,22,SA.fade("0;1;0",1.6,.8))}`,
+ mouse:()=>`<rect width="420" height="300" fill="#e9dcc8"/><rect y="210" width="420" height="90" fill="#a9774a"/><g stroke="#8d6038" stroke-width="2">${[0,60,120,180,240,300,360].map(x=>`<line x1="${x}" y1="210" x2="${x+40}" y2="300"/>`).join("")}</g>
+  ${E("🧀",360,240,40,SA.bob(3,2))}<rect x="70" y="95" width="230" height="140" rx="6" fill="rgba(255,255,255,.15)"/>
+  ${E("🐭",185,200,58,SA.move("-50 0;50 0;-50 0",3)+SA.bob(4,.35))}
+  <g stroke="#5f6b75" stroke-width="4">${Array.from({length:12},(_,i)=>`<line x1="${75+i*20}" y1="95" x2="${75+i*20}" y2="235"/>`).join("")}${[95,140,185,235].map(y=>`<line x1="70" y1="${y}" x2="300" y2="${y}"/>`).join("")}</g>
+  <rect x="66" y="232" width="238" height="12" rx="3" fill="#7a5a3a"/><path d="M300 95 L330 60" stroke="#5f6b75" stroke-width="6"/>`,
+ ice:()=>`<rect width="420" height="300" fill="#3a3f4a"/><rect y="170" width="420" height="130" fill="#6b4a33"/><rect y="170" width="420" height="10" fill="#7d5a40"/>
+  <ellipse cx="210" cy="245" rx="40" ry="10" fill="#8fd3ff" opacity=".7"><animate attributeName="rx" values="30;110;30" dur="6s" repeatCount="indefinite"/></ellipse>
+  <g transform="translate(210 210)"><g>${SA.scale("1.1;.55;1.1",6)}<text font-size="90" text-anchor="middle" dominant-baseline="central" y="-20">🧊</text></g></g>
+  <g>${SA.move("0 0;0 46",1.2)}${SA.fade("1;1;0",1.2,0,"0;.8;1")}<text x="252" y="200" font-size="22" text-anchor="middle">💧</text></g>
+  <g>${SA.move("0 0;0 40",1.2,.6)}${SA.fade("1;1;0",1.2,.6,"0;.8;1")}<text x="168" y="205" font-size="18" text-anchor="middle">💧</text></g>
+  ${E("🌡️",360,80,40,SA.rock(5,2))}`,
+ lions:()=>`${sky("#bfe6a8","#e8f5d8",200)}${treeSVG(60,150,.9)}${treeSVG(360,140,1)}<rect y="190" width="420" height="110" fill="#6aa84f"/>
+  <g transform="skewX(-10)"><rect x="80" y="200" width="300" height="60" fill="#a0784f"/>${[0,1,2,3,4].map(i=>`<rect x="80" y="${202+i*12}" width="300" height="3" fill="#7d5a3a"/>`).join("")}</g>
+  ${E("🦁",145,200,84,SA.breathe(1.05,3))}${E("🦁",275,200,84,SA.breathe(1.05,3.4),true)}
+  ${E("💤",180,140,28,SA.move("0 0;14 -40",2.5)+SA.fade("0;1;0",2.5))}${E("💤",305,140,28,SA.move("0 0;14 -40",2.5,1.2)+SA.fade("0;1;0",2.5,1.2))}`,
+ office:()=>`<rect width="420" height="300" fill="#dfe8f2"/><rect x="250" y="30" width="140" height="100" rx="6" fill="#a9d4f5" stroke="#fff" stroke-width="6"/>${cloud(320,70,18)}
+  <rect y="215" width="420" height="85" fill="#8b6a4e"/><rect y="208" width="420" height="12" fill="#a68262"/>
+  ${E("👩‍💼",95,165,80,SA.bob(3,2))}${E("🧑‍💼",210,140,80,SA.bob(3,2.3,.4))}${E("👨‍💼",320,165,80,SA.bob(3,2.1,.8),true)}
+  <circle cx="210" cy="215" r="44" fill="#9fe3ff" opacity=".4">${SA.fade(".15;.55;.15",1.6)}</circle>${E("💻",210,222,62)}${E("👆",250,205,26,SA.move("0 0;-14 6;0 0",1))}`,
+ bikes:()=>`${sky("#9ad5ff","#e6f6ff",190)}${cloud(100,50,25)}${[30,110,190,270,350].map((x,i)=>treeSVG(x,150,.6+(i%2)*.2,true)).join("")}
+  <rect y="185" width="420" height="115" fill="#69b34c"/><path d="M0 230 L420 220 L420 280 L0 290Z" fill="#d6c29a"/>
+  ${[0,1.5,3].map((b,i)=>`<g>${SA.move("520 0;-100 0",6,b)}${E(["🚴‍♀️","🚴","🚴‍♂️"][i],0,236+i*8,54,SA.bob(3,.4,b))}</g>`).join("")}`,
+ tree:()=>`${sky("#8fd0ff","#e8f7ff",190)}${cloud(300,50,26)}<rect y="185" width="420" height="115" fill="#7cc35a"/><g fill="#6aae4b">${Array.from({length:18},(_,i)=>`<path d="M${i*24} 300 l5 -18 l5 18z"/>`).join("")}</g>
+  ${treeSVG(140,160,1.6)}${E("🧘‍♀️",175,232,64,SA.breathe(1.03,3.5))}
+  <g>${SA.path("M260 110 C330 60 360 160 300 170 S240 90 260 110",7)}${SA.scale("1 1;.3 1;1 1",.3)}<text font-size="30" text-anchor="middle" dominant-baseline="central">🦋</text></g>`,
+ shoulder:()=>`${sky("#7cc4ff","#c9ecff",150)}<rect y="140" width="420" height="160" fill="#3f9b4f"/>${[0,1,2,3,4,5].map(i=>`<rect x="${i*80}" y="140" width="40" height="160" fill="#47a957"/>`).join("")}
+  <rect x="300" y="150" width="90" height="50" fill="none" stroke="#fff" stroke-width="4"/>${E("⚽",350,265,30)}
+  ${E("🧍‍♂️",200,190,150,SA.rot("0;-3;0",1.2))}${E("✋",226,120,38,SA.rot("-8;8;-8",.6))}
+  ${E("💥",238,112,36,SA.scale("0.6;1.2;0.6",.8)+SA.fade(".4;1;.4",.8))}${E("😖",120,90,44,SA.bob(4,.8))}`,
+ knight:()=>`${sky("#bfe0ff","#eef6ff",170)}${bldg(0,90,120,"#a3aec4")}${bldg(320,100,140,"#8f9cb6")}${treeSVG(140,130,.6)}${treeSVG(270,128,.55)}
+  <rect y="165" width="420" height="135" fill="#5c6068"/><rect y="160" width="420" height="8" fill="#c5c9cf"/>${[0,1,2,3,4,5].map(i=>`<rect x="${70+i*48}" y="205" width="28" height="70" fill="#f2f2f2"/>`).join("")}
+  ${E("🚗",370,262,60,"",false)}<g>${SA.move("0 0;260 0",8)}${E("🤺",80,232,72,SA.bob(4,.5))}</g>`,
+ horse:()=>`${sky("#8fd3ff","#c7ebff",160)}<rect y="160" width="420" height="140" fill="#e8c98f"/><rect y="118" width="420" height="9" fill="#fff"/><rect y="136" width="420" height="7" fill="#fff"/><rect x="20" y="105" width="9" height="60" fill="#ccc"/><rect x="390" y="105" width="9" height="60" fill="#ccc"/>
+  <rect x="290" y="175" width="11" height="80" fill="#fff"/><rect x="390" y="175" width="11" height="80" fill="#fff"/><g>${[0,1,2,3,4,5].map(i=>`<rect x="${295+i*17}" y="195" width="17" height="10" fill="${i%2?"#fff":"#e33"}"/>`).join("")}<animateTransform attributeName="transform" type="rotate" values="0 296 200;0 296 200;-25 296 200;-25 296 200;0 296 200" keyTimes="0;.3;.42;.9;1" dur="4s" repeatCount="indefinite"/></g>
+  <ellipse cx="190" cy="272" rx="110" ry="12" fill="#c9a76a"/>
+  ${E("🐎",170,210,110,SA.bob(6,.45),true)}
+  <g transform="translate(175 150)"><g>${SA.move("0 0;0 0;60 -70;125 95;125 95;0 0",4,0,"0;.3;.5;.72;.92;1")}${SA.rot("0;0;-120;-250;-250;0",4,0,"0;.3;.5;.72;.92;1")}<text font-size="60" text-anchor="middle" dominant-baseline="central">🤸</text></g></g>
+  ${E("💨",230,262,40,SA.fade("0;0;1;0",4,0,"0;.66;.74;1")+SA.scale(".5;.5;1.4;.5",4,0,"0;.66;.74;1"))}${E("💥",300,85,38,SA.fade("0;0;1;0",4,0,"0;.42;.5;.6"))}`
+};
+
+/* ---------- fondos reutilizables ---------- */
+const BG={
+ park:(t="#8fd0ff")=>`${sky(t,"#e8f7ff",190)}<rect y="185" width="420" height="115" fill="#7cc35a"/>`,
+ field:()=>`${sky("#9ad5ff","#e6f6ff",170)}${cloud(120,45,26)}<rect y="165" width="420" height="135" fill="#8bc34a"/><path d="M0 200 Q210 170 420 205 L420 300 L0 300Z" fill="#7cb342"/>`,
+ room:(w="#efe3d0",f="#b0845a")=>`<rect width="420" height="300" fill="${w}"/><rect y="215" width="420" height="85" fill="${f}"/><rect y="212" width="420" height="6" fill="rgba(0,0,0,.15)"/>`,
+ night:()=>`${sky("#0d1440","#3b3a7a")}${[[40,40],[90,90],[150,30],[260,60],[330,25],[380,95],[210,100]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff">${SA.fade(".2;1;.2",1.5+i%3*.6,i*.3)}</circle>`).join("")}<circle cx="350" cy="60" r="26" fill="#fff6c8"/><circle cx="362" cy="52" r="24" fill="#2a2c66" opacity=".9"/>`,
+ city:()=>`${sky("#bfe0ff","#eef6ff",200)}${bldg(0,80,140,"#93a1bd")}${bldg(90,70,110,"#a7b2c9")}${bldg(170,90,160,"#7d8db0")}${bldg(270,70,120,"#9aa8c2")}${bldg(345,75,150,"#8292b2")}<rect y="200" width="420" height="100" fill="#666b74"/><rect y="196" width="420" height="8" fill="#c5c9cf"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${i*64+10}" y="247" width="34" height="5" fill="#f2f2f2"/>`).join("")}`,
+ mtn:()=>`${sky("#8ccfff","#e3f4ff")}${cloud(90,50,24)}<polygon points="0,300 120,90 250,300" fill="#7b8a9c"/><polygon points="120,90 95,135 120,125 140,140" fill="#fff"/><polygon points="160,300 300,60 420,300" fill="#5f6f84"/><polygon points="300,60 272,112 300,100 325,118" fill="#fff"/><rect y="270" width="420" height="30" fill="#6aa84f"/>`,
+ stage:()=>`<rect width="420" height="300" fill="#2b1a3f"/><path d="M160 0 L260 0 L330 300 L90 300Z" fill="rgba(255,240,180,.15)"/><rect y="230" width="420" height="70" fill="#5a3a26"/><rect y="0" width="60" height="300" fill="#8e1f2e"/><rect x="360" y="0" width="60" height="300" fill="#8e1f2e"/>`,
+ water:()=>`${sky("#9ad5ff","#e8f6ff",140)}<rect y="130" width="420" height="20" fill="#5aa64b"/><rect y="150" width="420" height="150" fill="#3b8fbf"/><g fill="none" stroke="#bfe6ff" stroke-width="3" opacity=".6">${SA.move("0 0;-40 0;0 0",3)}<path d="M0 200 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path d="M0 250 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/></g>`,
+ clinic:()=>`<rect width="420" height="300" fill="#e6f3f5"/><rect y="220" width="420" height="80" fill="#b9d4d9"/><rect x="300" y="30" width="80" height="80" rx="10" fill="#fff"/><path d="M340 45 v50 M315 70 h50" stroke="#e5484d" stroke-width="14"/>`,
+ kitchen:()=>`<rect width="420" height="300" fill="#fbe9d4"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*56}" y="0" width="1" height="200" fill="#efd3b3"/>`).join("")}<rect y="190" width="420" height="110" fill="#9c6b45"/><rect y="186" width="420" height="10" fill="#b8835a"/>`};
+const W=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-18 110 L-8 0 L8 0 L18 110Z" fill="#e9e1cf" stroke="#b8a888" stroke-width="2"/><g>${SA.rot("0;360",4)}<g fill="#f4ead8" stroke="#8a5a32" stroke-width="3">${[0,90,180,270].map(r=>`<path d="M-3 -8 L-14 -78 L14 -78 L3 -8Z" transform="rotate(${r})"/>`).join("")}</g><circle r="8" fill="#6b4a33"/></g></g>`;
+Object.assign(SCN,{
+ u1_1:()=>`${BG.mtn()}<g>${SA.path("M60 280 L120 200 L150 150 L170 120",5)}${E("🧗‍♂️",0,0,48)}</g><g>${SA.path("M40 300 L95 230 L130 175 L150 140",5,1.2)}${E("🧗",0,0,44)}</g>${E("🚩",300,48,34,SA.rock(8,1.2))}`,
+ u1_2:()=>`${BG.city()}<rect x="130" y="70" width="160" height="130" fill="#d9cbb5"/><rect x="185" y="140" width="50" height="60" fill="#7a5233"/>${[150,250].map(x=>`<rect x="${x}" y="90" width="30" height="30" fill="#2c3a55"/>`).join("")}
+  <g transform="translate(210 105)"><g>${SA.rot("-6;6;-6",1.6)}<line x1="0" y1="-30" x2="0" y2="-12" stroke="#555" stroke-width="3"/><rect x="-46" y="-12" width="92" height="30" rx="6" fill="#ffd23f" stroke="#7a5233" stroke-width="3"/><text y="4" font-size="17" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#3a2a10" font-family="sans-serif">VACANT</text></g></g>${E("🔑",250,175,30,SA.rot("-20;20;-20",1))}`,
+ u1_3:()=>`${BG.room("#f2e6cf","#a9774a")}<rect x="90" y="30" width="240" height="110" rx="6" fill="#2f5d3a" stroke="#7a5233" stroke-width="8"/><text x="210" y="85" font-size="22" fill="#fff" text-anchor="middle" font-family="sans-serif">ABC</text>${E("👧",130,190,78,SA.bob(6,.4))}${E("👧🏽",290,190,78,SA.bob(6,.4,.2),true)}${E("🤭",210,150,34,SA.scale(".8;1.2;.8",.8))}${E("💕",210,110,24,SA.move("0 0;0 -30",1.5)+SA.fade("1;0",1.5))}`,
+ u1_4:()=>`${BG.field()}${E("🧍‍♂️",90,200,100,SA.rot("0;-10;0",1.6,0,"0;.3;1"))}<g>${SA.path("M120 150 Q240 40 400 170",1.6)}${E("⚾",0,0,30,SA.rot("0;720",1.6))}</g>${E("💨",150,150,28,SA.fade("0;1;0",1.6,0,"0;.2;.4"))}`,
+ u1_5:()=>`${BG.room("#ead7bf","#8d6038")}<rect x="150" y="40" width="120" height="180" rx="12" fill="#7a4b28"/><circle cx="210" cy="95" r="40" fill="#f8efd6" stroke="#c9a36a" stroke-width="6"/><line x1="210" y1="95" x2="210" y2="68" stroke="#333" stroke-width="4"><animateTransform attributeName="transform" type="rotate" values="0 210 95;360 210 95" dur="8s" repeatCount="indefinite"/></line><line x1="210" y1="95" x2="230" y2="95" stroke="#333" stroke-width="4"/>
+  <g><animateTransform attributeName="transform" type="rotate" values="-18 210 145;18 210 145;-18 210 145" dur="1.6s" repeatCount="indefinite"/><line x1="210" y1="145" x2="210" y2="200" stroke="#c9a36a" stroke-width="4"/><circle cx="210" cy="205" r="12" fill="#e2b45a"/></g>${E("✨",280,60,30,SA.fade("0;1;0",1.4))}${E("✨",140,190,24,SA.fade("0;1;0",1.4,.7))}`,
+ u1_6:()=>`${BG.night()}<rect y="230" width="420" height="70" fill="#1c2438"/>${E("👻",300,120,90,SA.move("0 0;-30 -10;0 0",2.4)+SA.fade(".6;1;.6",2.4))}${E("😱",120,190,96,SA.move("-4 0;4 0;-4 0",.18))}`,
+ u1_7:()=>`${BG.room("#f3ead8","#c9a36a")}${E("🐜",210,240,16,SA.move("-20 0;20 0;-20 0",3))}<g>${SA.move("-60 -10;60 -10;-60 -10",3)}<g transform="translate(210 200)"><circle r="46" fill="rgba(200,240,255,.35)" stroke="#444" stroke-width="8"/><line x1="32" y1="32" x2="80" y2="80" stroke="#7a5233" stroke-width="14" stroke-linecap="round"/><text y="8" font-size="46" text-anchor="middle" dominant-baseline="central">🐜</text></g></g>`,
+ u1_8:()=>`${BG.stage()}${E("🧑‍💼",170,175,100,SA.bob(3,1))}${E("📢",250,140,52,SA.rot("-6;6;-6",.5))}<g transform="translate(290 140)">${[0,.5,1].map(b=>`<circle r="20" fill="none" stroke="#ffd23f" stroke-width="4">${SA.scale("1;3.5",1.5,b)}${SA.fade("1;0",1.5,b)}</circle>`).join("")}</g>${E("👥",210,262,40)}`,
+ u2_1:()=>`${BG.field()}${treeSVG(330,165,.7)}<g>${SA.move("440 0;-120 0",7)}${E("🏇",0,215,90,SA.bob(5,.4))}${E("🛡️",-30,205,30,SA.bob(5,.4))}</g>`,
+ u2_2:()=>`${BG.field()}${W(300,120,1.1)}<g>${SA.move("0 0;150 0;150 0;0 0",4,0,"0;.5;.7;1")}${E("🤺",80,220,80,SA.bob(4,.3))}</g>${E("💥",260,190,40,SA.fade("0;0;1;0",4,0,"0;.48;.55;.7"))}`,
+ u2_3:()=>`${BG.field()}<path d="M0 260 L420 240" stroke="#d6c29a" stroke-width="36"/><g>${SA.move("-80 0;480 0",9)}${E("🫏",0,235,80,SA.bob(4,.5),true)}${E("👨‍🌾",8,190,50,SA.bob(4,.5))}</g>`,
+ u2_4:()=>`${BG.room("#3a2b4f","#5a3a26")}<rect x="40" y="40" width="120" height="170" fill="#6b4a33"/>${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<rect x="${48+c*22}" y="${50+r*40}" width="16" height="34" fill="${["#c0392b","#2e86c1","#27ae60","#f39c12","#8e44ad"][(r+c)%5]}"/>`).join("")).join("")}
+  ${E("👴",250,175,90,SA.bob(2,2))}${E("📖",250,215,44,SA.rot("-4;4;-4",2))}${E("🕯️",350,180,46)}<circle cx="350" cy="150" r="30" fill="#ffd27a" opacity=".25">${SA.fade(".15;.4;.15",.6)}</circle>`,
+ u2_5:()=>`${BG.night()}<path d="M0 250 Q210 200 420 250 L420 300 L0 300Z" fill="#1f2d4a"/>${E("🏰",210,190,130,SA.breathe(1.02,5))}<rect x="196" y="190" width="14" height="14" fill="#ffd27a">${SA.fade(".3;1;.3",2)}</rect>`,
+ u2_6:()=>`${BG.room("#7a6a58","#4a3a2a")}<rect x="60" y="40" width="300" height="160" rx="12" fill="#8b6a4e" stroke="#5a3a26" stroke-width="8"/>${E("🪖",120,120,70,SA.rock(4,3))}${E("⚔️",210,120,70,SA.rot("-8;8;-8",3))}${E("🛡️",300,120,70,SA.rock(4,3.4))}${E("✨",210,60,26,SA.fade("0;1;0",1.2))}`,
+ u2_7:()=>`${BG.field()}${E("🤕",170,210,84,SA.rot("-3;3;-3",2))}${E("🧑",280,200,84,SA.move("0 0;-14 0;0 0",2))}${E("🩹",215,170,34,SA.scale(".8;1.2;.8",1.2))}${E("🤝",230,240,36,SA.bob(4,1))}`,
+ u2_8:()=>`${BG.room("#e3d6c2","#7a5233")}<rect x="90" y="100" width="150" height="110" rx="10" fill="#4a4f5a"/><rect x="105" y="85" width="120" height="25" rx="6" fill="#6b717c"/><rect x="110" y="170" width="110" height="10" fill="#222"/>
+  <g>${SA.move("0 0;150 0;150 0",3,0,"0;.6;1")}${SA.fade("0;1;1;0",3,0,"0;.2;.85;1")}${E("📖",165,178,40)}</g><text x="330" y="90" font-size="40" font-weight="900" fill="#7a5233" text-anchor="middle" font-family="serif">1605</text>`,
+ u3_1:()=>`${BG.room("#efe6da","#9c7b5a")}${[[60,40],[170,50],[290,40]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="${i==1?90:80}" height="70" fill="#f7f1e3" stroke="#c9a36a" stroke-width="8"/>`).join("")}${E("🖼️",100,75,40)}${E("🏞️",215,85,40)}${E("🗿",330,75,40)}
+  <g>${SA.move("-60 0;480 0",10)}${E("🚶‍♂️",0,200,70,SA.bob(3,.5),true)}</g><g>${SA.move("480 0;-60 0",12,2)}${E("🚶‍♀️",0,210,64,SA.bob(3,.5))}</g>`,
+ u3_2:()=>`${sky("#ffcf9a","#ffe9cf",230)}<polygon points="100,230 200,70 300,230" fill="#7a5a4a"/><polygon points="180,100 200,70 220,100 210,95 200,105 190,95" fill="#f2f2f2"/>
+  ${[0,1.2,2.4].map(b=>`<g>${SA.move("200 70;230 -10",3.6,b)}${SA.fade("0;.9;0",3.6,b)}${SA.scale(".6;1.6",3.6,b)}<circle r="16" fill="#9a9a9a"/></g>`).join("")}<polygon points="260,230 330,140 400,230" fill="#8a6a58"/>${bldg(0,60,60,"#6d7fa3")}<rect y="200" width="420" height="100" fill="#cbb08a"/>`,
+ u3_3:()=>`${BG.water()}${E("🌺",40,140,26)}${E("🌺",380,140,26)}<g>${SA.move("-120 0;520 0",10)}<g transform="translate(0 205)"><path d="M-70 0 L70 0 L55 22 L-55 22Z" fill="#e74c3c"/><rect x="-60" y="-30" width="120" height="30" fill="#f1c40f"/><text y="-15" font-size="13" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="#7a1f1f" font-family="sans-serif">LUPITA</text>${E("🧑",-30,-45,30)}${E("👩",10,-45,30)}${E("🎺",45,-45,26)}</g></g>${E("🎶",210,90,30,SA.move("0 0;20 -40",2)+SA.fade("1;0",2))}`,
+ u3_4:()=>`<rect width="420" height="300" fill="#c9d1db"/>${[0,1,2].map(i=>`<rect x="${30+i*130}" y="30" width="100" height="70" rx="10" fill="#203040"/>`).join("")}<rect y="230" width="420" height="70" fill="#7d8792"/><rect y="20" width="420" height="6" fill="#999"/>
+  ${["🧑","👩","🧔","👱‍♀️","👨‍🦱","👩‍🦰","🧑‍🦱"].map((e,i)=>E(e,40+i*57,190-(i%2)*14,58,SA.bob(4,.6,i*.1))).join("")}<g>${SA.move("0 0;-6 0;6 0;0 0",.6)}<rect x="0" y="0" width="420" height="300" fill="none"/></g>`,
+ u3_5:()=>`${sky("#ffd98a","#fff3d6",200)}${E("☀️",360,45,46,SA.rock(8,6))}${[0,1,2,3,4].map(i=>`<rect x="${110+i*20}" y="${210-i*30}" width="${200-i*40}" height="32" fill="${i%2?"#c49a6c":"#b5895c"}"/>`).join("")}<rect y="210" width="420" height="90" fill="#d9b77e"/>
+  ${E("🧑‍🦱",60,240,56,SA.bob(3,1))}${E("📸",90,230,30)}<circle cx="96" cy="226" r="20" fill="#fff">${SA.fade("0;0;1;0",2,0,"0;.8;.85;1")}</circle>${E("👩",350,245,52,SA.bob(3,1.2))}`,
+ u3_6:()=>`${BG.park()}<g transform="translate(300 120)"><line x1="-40" y1="80" x2="0" y2="0" stroke="#666" stroke-width="6"/><line x1="40" y1="80" x2="0" y2="0" stroke="#666" stroke-width="6"/><g>${SA.rot("0;360",10)}<circle r="70" fill="none" stroke="#e74c3c" stroke-width="6"/>${[0,60,120,180,240,300].map(a=>`<line x2="${(70*Math.cos(a*Math.PI/180)).toFixed(1)}" y2="${(70*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#e74c3c" stroke-width="3"/><circle cx="${(70*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(70*Math.sin(a*Math.PI/180)).toFixed(1)}" r="11" fill="${["#f1c40f","#3498db","#2ecc71"][a/60%3]}"/>`).join("")}</g></g>
+  ${treeSVG(60,170,.8)}<g>${SA.move("0 0;60 0;0 0",6)}${E("👨‍👩‍👧",120,235,70,SA.bob(4,.5))}</g>${E("🎈",170,120,34,SA.bob(10,2))}`,
+ u3_7:()=>`${BG.city()}<g>${SA.move("-80 0;500 0",4)}${E("🚗",0,232,50,"",true)}</g><g>${SA.move("500 0;-80 0",5,1)}${E("🚕",0,272,50)}</g><g>${SA.move("-80 0;500 0",6,2.5)}${E("🚌",0,232,54,"",true)}</g><g>${SA.move("500 0;-80 0",4.5,3)}${E("🚙",0,272,48)}</g>`,
+ u3_8:()=>`${sky("#c7d3e0","#eef2f6",220)}<g>${SA.move("-6 0;6 0;-6 0",.15)}${bldg(30,90,150,"#8292b2")}${bldg(150,100,180,"#7d8db0")}${bldg(280,90,140,"#93a1bd")}</g><rect y="200" width="420" height="100" fill="#8a7a6a"/><path d="M150 200 L180 240 L160 260 L200 300" stroke="#3a2a1a" stroke-width="5" fill="none">${SA.fade("0;1",1)}</path>${E("📳",370,50,40,SA.move("-4 0;4 0;-4 0",.15))}${E("😨",60,240,50,SA.move("-3 0;3 0;-3 0",.2))}`,
+ u4_1:()=>`${BG.kitchen()}${E("👧",210,140,100,SA.bob(3,1.4))}${E("🥗",210,215,60,SA.bob(2,1.4))}${E("🍎",90,210,44,SA.rock(8,2))}${E("🥕",330,210,44,SA.rock(8,2.3))}${E("🍴",260,190,30,SA.rot("-20;10;-20",1))}`,
+ u4_2:()=>`${BG.kitchen()}${E("🍔",120,200,80,SA.bob(4,1.2))}${E("🍟",220,200,70,SA.bob(4,1.2,.3))}${E("🥤",320,195,70,SA.bob(4,1.2,.6))}${[0,.8].map(b=>`<g>${SA.move("0 0;0 -40",1.6,b)}${SA.fade(".8;0",1.6,b)}<path d="M120 150 q-8 -12 0 -24 q8 -12 0 -24" stroke="#ccc" stroke-width="4" fill="none"/></g>`).join("")}`,
+ u4_3:()=>`<rect width="420" height="300" fill="#dfeffa"/><rect x="60" y="20" width="300" height="260" rx="16" fill="#f7fbff" stroke="#b9cfe0" stroke-width="6"/>${[110,190].map(y=>`<rect x="70" y="${y}" width="280" height="6" fill="#b9cfe0"/>`).join("")}
+  ${E("🥛",130,75,56,SA.bob(3,1.6))}${E("🧀",290,75,56,SA.bob(3,1.6,.4))}${E("🍦",130,155,56,SA.bob(3,1.6,.8))}${E("🧈",290,155,50,SA.bob(3,1.6,1.2))}${E("🥚",210,235,44,SA.bob(3,1.6,.2))}<rect x="60" y="20" width="300" height="260" rx="16" fill="#cde9ff" opacity=".15">${SA.fade(".05;.25;.05",3)}</rect>`,
+ u4_4:()=>`${BG.room("#dfe6f5","#9fa9c9")}<rect x="70" y="170" width="280" height="60" rx="10" fill="#fff"/><rect x="70" y="150" width="70" height="40" rx="10" fill="#f0f0f0"/><rect x="140" y="160" width="210" height="50" rx="10" fill="#6fa8dc"/><rect x="70" y="225" width="10" height="40" fill="#7a5233"/><rect x="340" y="225" width="10" height="40" fill="#7a5233"/>
+  ${E("🤒",110,150,64,SA.rot("-4;4;-4",2))}${E("🌡️",180,120,34,SA.rot("-10;10;-10",1))}${E("💧",95,110,22,SA.move("0 0;0 30",1.4)+SA.fade("1;0",1.4))}`,
+ u4_5:()=>`${BG.clinic()}${E("👩‍⚕️",130,160,110,SA.bob(2,2))}${E("🩺",200,180,40,SA.rot("-6;6;-6",1.4))}<g transform="translate(290 170)"><g>${SA.scale("1;1.25;1;1.2;1",.9,0,"0;.15;.3;.45;1")}<text font-size="64" text-anchor="middle" dominant-baseline="central">🫀</text></g></g><polyline points="230,240 260,240 270,220 280,260 290,240 330,240" fill="none" stroke="#e5484d" stroke-width="4" stroke-dasharray="200" stroke-dashoffset="200"><animate attributeName="stroke-dashoffset" values="200;0" dur="1.2s" repeatCount="indefinite"/></polyline>`,
+ u4_6:()=>`${BG.room("#d9dde3","#5b616b")}${E("🏋️‍♂️",190,150,120,SA.move("0 6;0 -10;0 6",1.2))}${E("🥚",330,230,40,SA.bob(3,1))}${E("💪",80,100,44,SA.scale(".8;1.2;.8",1.2))}${E("💦",250,80,24,SA.fade("0;1;0",1.2))}`,
+ u4_7:()=>`${BG.kitchen()}<rect x="250" y="30" width="140" height="110" rx="8" fill="#9ad5ff" stroke="#fff" stroke-width="6"/><rect x="254" y="95" width="132" height="41" fill="#e2c26a"/>${[0,1,2,3,4,5].map(i=>`<g transform="translate(${268+i*22} 110)"><g>${SA.rot("-8;8;-8",1.6+i*.1)}<line y2="-26" stroke="#b8913a" stroke-width="3"/><ellipse cy="-30" rx="4" ry="8" fill="#d4a93c"/></g></g>`).join("")}
+  ${E("🍞",110,205,74,SA.bob(3,1.6))}${E("🥣",220,210,64,SA.bob(3,1.6,.5))}${E("🌾",330,210,50,SA.rock(8,2))}`,
+ u4_8:()=>`${BG.clinic()}${E("🧑‍⚕️",120,160,110,SA.rot("-6;6;-6",.9))}${E("🧂",280,180,70,SA.bob(3,1))}<g transform="translate(280 180)"><g>${SA.scale("1;1.2;1",.8)}<circle r="46" fill="none" stroke="#e5484d" stroke-width="8"/><line x1="-32" y1="-32" x2="32" y2="32" stroke="#e5484d" stroke-width="8"/></g></g>${E("☝️",185,110,40,SA.rot("-15;15;-15",.6))}`
+});
+const sceneSVG=k=>SCN[k]?`<svg viewBox="0 0 420 300" class="scnsvg" role="img" aria-label="Escena">${SCN[k]()}</svg>`:"";
+
 /* =====================================================================
    VERBOS — repaso espaciado, familias de sonido, pronunciación y -ED
    ===================================================================== */
@@ -481,13 +630,14 @@ const VBV={mode:null};
 function viewVerbos(){stopMedia();QZ.ctx=null;
   const due=vbDue().length,nw=vbNew(999).length,mast=vbMastered(),tot=VB_ALL.length,irr=VB_ALL.filter(v=>v.irr).length;
   app.innerHTML=`<section class="view vbview">
-   <div class="acthead" style="--c:var(--l6);--ac:var(--l6)"><div class="ai">🗣️</div><div style="min-width:0"><div class="eyebrow">4A · 4B · 5A · extra</div><h2>Verbos con Mune</h2><p>${tot} verbos (${irr} irregulares). Apréndelos en voz alta, por familias de sonido y con repaso espaciado.</p></div></div>
+   <div class="acthead" style="--c:var(--l6);--ac:var(--l6)"><div class="ai">🗣️</div><div style="min-width:0"><div class="eyebrow">Verbos y formas de hablar</div><h2>Verbos con Mune</h2><p>${tot} verbos de 4A, 4B y 5A (${irr} irregulares) y las estructuras para hablar con oraciones completas.</p></div></div>
    <div class="hello">${MUNE("idle")}<div class="bubble">${due?`Hi, David! Hoy te tocan <b>${due}</b> verbos de repaso.`:mast?`Hi, David! Llevas <b>${mast}</b> verbos dominados. ¡Sigue así!`:"Hi, David! Empecemos con los verbos más usados."}</div></div>
    ${voicePickHTML()}
    <div class="vbstats"><div><b>${mast}</b><span>dominados</span></div><div><b>${due}</b><span>para repasar hoy</span></div><div><b>${nw}</b><span>sin empezar</span></div></div>
    <div class="vbmeter"><i style="width:${Math.round(mast/tot*100)}%"></i></div>
    <div class="modes">
     <button class="mode" data-vb="srs" style="--c:var(--l6);--ic:'🔁'"><h3>Repaso del día</h3><p>${due?due+" verbos te tocan hoy":"Empieza con 8 verbos nuevos"}. Dices las 3 formas en voz alta, revisas y calificas qué tan fácil fue.</p></button>
+    <button class="mode" data-vb="hab" style="--c:var(--l7);--ic:'🗣️'"><h3>Formas de hablar</h3><p>Describe una imagen (A-B-C), cuenta lo que pasó, da tu opinión y habla de tus planes, en voz alta.</p></button>
     <button class="mode" data-vb="fam" style="--c:var(--l5);--ic:'🎵'"><h3>Familias de sonido</h3><p>drink-drank-drunk, buy-bought-bought… Los irregulares se aprenden mejor en grupos que suenan igual.</p></button>
     <button class="mode" data-vb="say" style="--c:var(--l7);--ic:'🎤'"><h3>Pronuncia (shadowing)</h3><p>Escuchas, repites igualito y Mune te marca palabra por palabra.${micOK()?"":" (Aquí no hay micrófono: te calificas tú.)"}</p></button>
     <button class="mode" data-vb="ed" style="--c:var(--l4);--ic:'🔊'"><h3>-ED: los 3 sonidos</h3><p>worked /t/, played /d/, visited /ɪd/. Escucha y clasifica.</p></button>
@@ -499,7 +649,7 @@ function viewVerbos(){stopMedia();QZ.ctx=null;
     <div class="tipc"><h4>Poquito diario</h4><p>Mejor 10 minutos diario que una hora el domingo. El repaso te pregunta cada verbo justo antes de que se te olvide.</p></div>
     <div class="tipc"><h4>Con frase</h4><p>Apréndete el verbo dentro de una frase corta: <i>She <b>bought</b> a new phone.</i></p></div></div></section>`;
   wireVoicePick(app);
-  app.querySelectorAll("[data-vb]").forEach(b=>b.onclick=()=>{const m=b.dataset.vb;scrollTo(0,0);go({srs:"repaso",fam:"familias",say:"habla",ed:"ed",ctx:"contexto",quiz:"quiz",tab:"tabla"}[m]);});}
+  app.querySelectorAll("[data-vb]").forEach(b=>b.onclick=()=>{const m=b.dataset.vb;scrollTo(0,0);go({srs:"repaso",fam:"familias",say:"habla",ed:"ed",ctx:"contexto",quiz:"quiz",tab:"tabla",hab:"hablar"}[m]);});}
 const vbBack=(lbl="← Verbos")=>`<div class="actbar"><button class="btn ghost" id="vbBack">${lbl}</button></div>`;
 function wireBack(fn){const b=$("#vbBack");if(b)b.onclick=()=>{micStop();hush();(fn||(()=>go("inicio")))();};}
 /* ---------- tarjeta para hablar (SRS y shadowing) ---------- */
@@ -592,6 +742,120 @@ function vbSheet(v){const bg=document.createElement("div");bg.className="sheet-b
    ${micBlock("tbMic")}<button class="btn primary" id="shAll" style="width:100%">▶ Escuchar las 3 formas</button></div>`;
   document.body.appendChild(bg);const close=()=>{micStop();bg.remove();};bg.onclick=e=>{if(e.target===bg)close();};$("#shX").onclick=close;$("#shAll").onclick=()=>speakP(sayForms(v),.85);wireMic("tbMic",`${v.b} ${v.p.split(" / ")[0]} ${v.pp}`);}
 
+/* =====================================================================
+   FORMAS DE HABLAR — estructuras para hablar con práctica en voz alta
+   ===================================================================== */
+const RX={
+ elem:[/\b(there is|there are|there's|i can see|the (image|picture|photo) shows)\b/,"Elementos: There is / There are / I can see / The image shows"],
+ act:[/\b(is|are|am)\s+(not\s+)?[a-z]+ing\b|\b(he's|she's|it's|they're|we're|i'm)\s+[a-z]+ing\b/,"Acción: is / are + verbo-ing"],
+ ass:[/\b(i think|i suppose|i guess|maybe|probably|perhaps|it looks like|it seems)\b/,"Suposición: I think / I suppose / Maybe / Probably / It looks like"],
+ past:[null,"Dos verbos en pasado (went, ate, played…)"],
+ seq:[/\b(first|then|after that|later|finally|next)\b/,"Orden: First / Then / After that / Finally"],
+ time:[/\b(yesterday|last (night|week|weekend|month|year|sunday|saturday|friday)|ago)\b/,"Cuándo: Yesterday / Last weekend / … ago"],
+ opin:[/\b(i think|in my opinion|i believe|i feel|for me)\b/,"Opinión: I think / In my opinion / I believe"],
+ because:[/\b(because|since|so)\b/,"Razón: because / so"],
+ fut:[/\b(going to|gonna|want to|would like to|i'd like to|plan to|i will|i'll)\b/,"Futuro: I'm going to / I want to / I'd like to"],
+ ftime:[/\b(tomorrow|next|this (weekend|week|month|year|summer|saturday|sunday)|tonight|later)\b/,"Cuándo: tomorrow / next week / this weekend"],
+ like:[/\b(i like|i love|i enjoy|i don't like|i do not like|i hate|i prefer)\b/,"Gustos: I like / I love / I enjoy / I don't like"],
+ polite:[/\b(could you|can you|would you|may i|can i)\b/,"Pregunta amable: Could you…? / Can you…?"],
+ please:[/\bplease\b/,"Please"],
+ agree:[/\b(i agree|i disagree|i don't agree|i do not agree|you're right|i'm not sure)\b/,"I agree / I disagree"],
+ meaning:[/\b(what does .+ mean|how do you say|how do you spell|what is the meaning)\b/,"What does … mean? / How do you say…?"]};
+const PASTSET=new Set(VB_ALL.flatMap(v=>[...v.p.split(" / "),v.p]).map(x=>x.toLowerCase()));
+function hasPast(t){const w=wnorm(t);return w.filter(x=>PASTSET.has(x)||(/^[a-z]{3,}ed$/.test(x)&&x!=="need"&&x!=="red")).length>=2;}
+function checkNeeds(t,needs){const s=" "+norm(t).replace(/’/g,"'")+" ";return needs.map(k=>[k,k==="past"?hasPast(t):RX[k][0].test(s)]);}
+const HB=[
+ {k:"img",ic:"🖼️",c:"var(--l7)",t:"Describe una imagen",d:"Tu fórmula: A elementos · B acciones · C suposición.",
+  frames:[["A · Tell the elements","There is a chubby man. / There are two lions.","Hay un… / Hay dos…"],["A","I can see a barbell.","Puedo ver…"],["A","The image shows a gym.","La imagen muestra…"],["B · Tell the actions","He is lifting weights.","He / She / It + is + -ing"],["B","They are resting together.","They + are + -ing"],["C · Assumption","I think he wants to be strong.","Creo que…"],["C","Maybe they are tired. / Probably it's Sunday.","Tal vez… / Probablemente…"],["C","It looks like a big game.","Parece…"]],
+  needs:["elem","act","ass"],
+  drills:[["u1_1","The image shows a mountain. There are two men. They are climbing the mountain. I think they are tired, but maybe they want to reach the top."],
+   ["u1_4","I can see a sports field. There is a player. He is throwing a ball. It looks like a big game."],
+   ["stone","The image shows a lake. There is a man. He is throwing a stone into the water. I suppose he is relaxing."],
+   ["sheep","There are several people and a flock of sheep. They are looking at the sheep. I think they are on a farm."],
+   ["mouse","The image shows a cage. There is a little mouse. It is trying to get out. It looks like it is scared."],
+   ["lions","There are two lions. They are resting together. Maybe they are tired after a long day."],
+   ["office","I can see an office. There are three workers and one computer. They are using the same computer. It looks like they are working on a project."],
+   ["u2_1","The image shows a knight and a horse. The knight is riding the horse. I suppose he is going to a castle."],
+   ["u2_2","There is a man and a windmill. He is attacking the windmill. Maybe he thinks it is a giant."],
+   ["u3_3","The image shows Xochimilco. There are colorful boats. People are enjoying a boat ride. I think they are having a lot of fun."],
+   ["u3_4","I can see a subway train. There are many people. They are traveling to work. It looks like it is rush hour."],
+   ["u3_6","There is a family in the park. They are having fun together. Probably it is a sunny Sunday."],
+   ["u4_5","The image shows a clinic. There is a doctor and a patient. The doctor is checking the patient's heart. Maybe the patient is sick."],
+   ["u4_6","There is a man in a gym. He is working out and eating protein. I suppose he wants to be strong."]].map(([scn,m])=>({scn,q:"Describe the image.",m}))},
+ {k:"past",ic:"⏪",c:"var(--l5)",t:"Contar lo que pasó",d:"Pasado + orden: Yesterday, first, then, finally.",
+  frames:[["Cuándo","Yesterday… / Last weekend… / Two days ago…","Ayer / El fin pasado / Hace dos días"],["Orden","First, I woke up early.","Primero…"],["Orden","Then, I took the bus.","Luego…"],["Orden","After that, I ate tacos with my friends.","Después de eso…"],["Orden","Finally, I went to bed.","Al final…"],["Ojo","Did you go? → Yes, I went. (con did, verbo normal)","did + verbo base"]],
+  needs:["time","past","seq"],
+  drills:[["What did you do yesterday?","Yesterday I went to school. First, I studied English. Then, I ate lunch with my friends. Finally, I slept early."],
+   ["What did you do last weekend?","Last weekend I visited my grandma. First, we ate pozole. After that, we watched a movie. Finally, I went home."],
+   ["Tell me about your last trip.","Last year I went to Cancún. First, I swam in the sea. Then, I bought souvenirs. Finally, I flew back home."],
+   ["What did you eat yesterday?","Yesterday I ate eggs for breakfast. Then, I had tacos for lunch. Finally, I drank a hot chocolate."],
+   ["Tell me about your best birthday.","Two years ago I had a big party. First, my friends came to my house. Then, we sang and ate cake. Finally, we danced all night."]].map(([q,m])=>({q,m}))},
+ {k:"opin",ic:"💬",c:"var(--l6)",t:"Dar tu opinión",d:"Opinión + razón: I think… because…",
+  frames:[["Opinión","I think Mexico City is amazing.","Creo que…"],["Opinión","In my opinion, English is very useful.","En mi opinión…"],["Razón","…because you can travel and work.","…porque…"],["Acuerdo","I agree with you. / I disagree.","Estoy de acuerdo / No estoy de acuerdo"],["Resultado","It's expensive, so I don't go often.","…así que…"]],
+  needs:["opin","because"],
+  drills:[["Do you like Mexico City? Why?","I think Mexico City is amazing because there are many museums and the food is delicious."],
+   ["Is English important? Why?","In my opinion, English is very important because you can get a better job and travel."],
+   ["Junk food is good for you. Do you agree?","I disagree. I think junk food is not healthy because it has a lot of sodium and sugar."],
+   ["What is better: the city or the beach?","I think the beach is better because it is relaxing and you can swim."],
+   ["Is it a good idea to study every day?","I believe it is a good idea because you remember more words."]].map(([q,m])=>({q,m}))},
+ {k:"fut",ic:"⏩",c:"var(--l4)",t:"Hablar de planes",d:"I'm going to / I want to / I'd like to + verbo.",
+  frames:[["Plan","I'm going to visit my cousins this weekend.","Voy a…"],["Deseo","I want to learn French.","Quiero…"],["Amable","I'd like to travel to Japan.","Me gustaría…"],["Cuándo","tomorrow / next week / this summer","mañana / la próxima semana / este verano"]],
+  needs:["fut","ftime"],
+  drills:[["What are you going to do this weekend?","This weekend I'm going to play soccer with my friends and then I'm going to study English."],
+   ["What do you want to do next year?","Next year I want to finish level six and I would like to travel to the United States."],
+   ["What are you going to eat tomorrow?","Tomorrow I'm going to eat chilaquiles for breakfast."],
+   ["Where would you like to travel?","I would like to travel to Paris next summer because I study French."]].map(([q,m])=>({q,m}))},
+ {k:"like",ic:"❤️",c:"var(--l10)",t:"Gustos",d:"I like / I love / I enjoy + verbo-ing.",
+  frames:[["Gustos","I like playing soccer.","Me gusta…"],["Gustos","I love eating tacos.","Me encanta…"],["Gustos","I enjoy watching movies.","Disfruto…"],["No","I don't like waking up early.","No me gusta…"]],
+  needs:["like"],
+  drills:[["What do you like to do after school?","I like playing video games and I enjoy watching movies with my family."],
+   ["What food do you love?","I love eating tacos al pastor, but I don't like spicy salsa."],
+   ["What don't you like?","I don't like waking up early and I hate traffic."]].map(([q,m])=>({q,m}))},
+ {k:"ask",ic:"🙋",c:"var(--accent)",t:"Pedir y preguntar",d:"Para no quedarte callado en clase.",
+  frames:[["Repetir","Could you repeat that, please?","¿Podría repetir, por favor?"],["Despacio","Can you speak more slowly, please?","¿Puede hablar más despacio?"],["Significado","What does “landmark” mean?","¿Qué significa…?"],["Decir","How do you say “pista de hielo” in English?","¿Cómo se dice…?"],["Deletrear","How do you spell “cathedral”?","¿Cómo se escribe…?"]],
+  needs:["polite","please"],
+  drills:[["You didn't understand the teacher.","Could you repeat that, please?"],["The teacher is speaking too fast.","Can you speak more slowly, please?"],["You need a pen.","Can I borrow your pen, please?"],["You want to open the window.","Could you open the window, please?"]].map(([q,m])=>({q,m}))}];
+const HBV={sec:null,i:0,ans:""};
+function viewHablar(){stopMedia();QZ.ctx=null;
+  app.innerHTML=`<section class="view"><div class="acthead" style="--c:var(--l7);--ac:var(--l7)"><div class="ai">🗣️</div><div style="min-width:0"><div class="eyebrow">Speaking</div><h2>Formas de hablar</h2><p>Estructuras para armar oraciones completas. Escúchalas, repítelas y practícalas en voz alta.</p></div></div>
+   <div class="modes">${HB.map(s=>{const r=S.acts["hb:"+s.k];return`<button class="mode" data-hb="${s.k}" style="--c:${s.c};--ic:'${s.ic}'"><h3>${esc(s.t)}</h3><p>${esc(s.d)}${r?` · Mejor: ${r.best}%`:""}</p></button>`;}).join("")}
+    <button class="mode" data-hb="shadow" style="--c:var(--l11);--ic:'🎤'"><h3>Shadowing de verbos</h3><p>Escucha un verbo con su frase y repítelo igualito.</p></button></div></section>`;
+  app.querySelectorAll("[data-hb]").forEach(b=>b.onclick=()=>{const k=b.dataset.hb;if(k==="shadow")return go("habla");hbSection(k);});}
+function hbSection(k){const s=HB.find(x=>x.k===k);HBV.sec=s;scrollTo(0,0);
+  app.innerHTML=`<section class="view"><div class="actbar"><button class="btn ghost" id="hbBack">← Formas de hablar</button></div>
+   <div class="acthead" style="--c:${s.c};--ac:${s.c}"><div class="ai">${s.ic}</div><div style="min-width:0"><div class="eyebrow">Formas de hablar</div><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div></div>
+   <div class="hbframes">${s.frames.map(([l,en,es])=>`<button class="hbf" data-say="${esc(en)}"><small>${esc(l)}</small><b>${esc(en)}</b><span class="tr">${esc(es)}</span></button>`).join("")}</div>
+   <div class="rtools"><button class="btn" id="hbAll">▶ Escuchar todas</button></div>
+   <button class="btn primary" id="hbGo" style="width:100%;min-height:56px">Practicar en voz alta (${s.drills.length})</button></section>`;
+  $("#hbBack").onclick=()=>{hush();viewHablar();};
+  $("#hbAll").onclick=async()=>{const t=++FAMT.tok;const bs=[...app.querySelectorAll(".hbf")];for(const b of bs){if(t!==FAMT.tok)break;bs.forEach(x=>x.classList.toggle("on",x===b));await speakP(b.dataset.say,.85);await sleep(300);}bs.forEach(x=>x.classList.remove("on"));};
+  $("#hbGo").onclick=()=>{FAMT.tok++;hush();HBV.list=shuffle(s.drills);HBV.i=0;HBV.res=[];hbDrill();};}
+function hbDrill(){const s=HBV.sec,d=HBV.list[HBV.i];scrollTo(0,0);
+  if(!d){const pct=HBV.res.length?Math.round(HBV.res.reduce((a,b)=>a+b,0)/HBV.res.length):0;const pr=S.acts["hb:"+s.k]||{};S.acts["hb:"+s.k]={done:1,best:Math.max(pr.best||0,pct)};addXP(20);studied();save();
+    app.innerHTML=`<section class="view"><div class="panel vbdone">${MUNE(pct>=70?"happy":"sad")}<div class="big">${pct}%</div><h2>${pct>=80?"¡Hablas como pro!":pct>=50?"¡Vas muy bien!":"Sigue practicando"}</h2><p class="muted">Usaste las estructuras en ${pct}% de lo que te pedí. Repite mañana para que te salgan solitas.</p><div class="row" style="width:100%"><button class="btn" id="hbX" style="flex:1">Salir</button><button class="btn primary" id="hbR" style="flex:1">Otra vez</button></div></div></section>`;
+    if(pct>=80){confetti();sfx.win();}$("#hbX").onclick=()=>hbSection(s.k);$("#hbR").onclick=()=>{HBV.list=shuffle(s.drills);HBV.i=0;HBV.res=[];hbDrill();};return;}
+  HBV.ans="";
+  app.innerHTML=`<section class="view"><div class="qbar"><button class="btn ghost" id="hbQuit" aria-label="Salir">✕</button><div class="segbar">${HBV.list.map((_,k)=>`<i class="${k<HBV.i?"ok":k===HBV.i?"cur":""}"></i>`).join("")}</div></div>
+   <div class="qcard" style="--c:${s.c}"><span class="qkind">${esc(s.t)} · ${HBV.i+1}/${HBV.list.length}</span>
+    ${d.scn&&SCN[d.scn]?`<div class="qscn">${sceneSVG(d.scn)}</div>`:""}
+    <div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:12px"><div class="qtext" style="flex:1">${esc(d.q)}</div>${sayBtn(d.q)}</div>
+    <div class="hbneeds">${s.needs.map(k=>`<span class="hbn" data-n="${k}">${esc(RX[k][1])}</span>`).join("")}</div>
+    ${micOK()?`<div class="vbmic"><button class="vbmicbtn" id="hbMic" type="button" aria-label="Hablar">${MIC_I}</button><div class="vbheard" id="hbH">Toca el micrófono y contesta con oraciones completas</div></div>`:""}
+    <textarea id="hbT" class="hbta" rows="3" placeholder="${micOK()?"O escríbelo aquí…":"Escríbelo aquí y luego dilo en voz alta…"}" spellcheck="false"></textarea>
+    <div class="row"><button class="btn primary" id="hbCheck" style="flex:1">Revisar</button></div><div id="hbOut"></div></div></section>`;
+  $("#hbQuit").onclick=()=>{micStop();hbSection(s.k);};
+  const ta=$("#hbT");const live=()=>{const r=checkNeeds(ta.value,s.needs);r.forEach(([k,ok])=>{const e=app.querySelector(`.hbn[data-n="${k}"]`);if(e)e.classList.toggle("ok",ok);});};ta.oninput=live;
+  const mb=$("#hbMic");if(mb)mb.onclick=()=>{if(mb.classList.contains("on")){micStop();return;}hush();mb.classList.add("on");$("#hbH").textContent="Te escucho…";const base=ta.value?ta.value.trim()+" ":"";
+    micListen(t=>{ta.value=base+t;live();$("#hbH").textContent=t||"…";}).then(t=>{mb.classList.remove("on");$("#hbH").textContent=t?"Listo. Toca Revisar, o el micrófono para agregar más.":"No te escuché. Toca otra vez y habla más cerca.";if(t){ta.value=base+t;live();}});};
+  $("#hbCheck").onclick=()=>{micStop();const t=ta.value.trim();if(!t){ta.focus();return;}const r=checkNeeds(t,s.needs);const got=r.filter(x=>x[1]).length,pct=Math.round(got/r.length*100);HBV.res.push(pct);
+    if(pct===100){sfx.ok();cheer(true,"¡Excelente!");}else sfx.no();
+    $("#hbOut").innerHTML=`<div class="why ${pct===100?"ok":"no"}"><strong>${pct===100?"¡Usaste todas!":`Usaste ${got} de ${r.length}`}</strong>
+      <div class="hbchk">${r.map(([k,ok])=>`<div class="${ok?"ok":"no"}">${ok?"✓":"✗"} ${esc(RX[k][1])}</div>`).join("")}</div>
+      <p><b>Modelo:</b> ${esc(d.m)}</p><div class="row"><button class="btn" data-say="${esc(d.m)}">▶ Escuchar modelo</button></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="hbNext" style="flex:1">${HBV.i===HBV.list.length-1?"Ver resultado":"Siguiente"}</button></div>`;
+    $("#hbCheck").hidden=true;addXP(pct===100?15:5);studied();save();$("#hbNext").onclick=()=>{HBV.i++;hbDrill();};$("#hbOut").scrollIntoView({behavior:"smooth",block:"nearest"});};
+  setTimeout(()=>speakP(d.q,.9),350);}
+
 /* Español escondido: se ve al tocar "Ver en español" o con el botón Traducción de cada pantalla */
 document.addEventListener("click",e=>{const t=e.target.closest(".tr");if(t){e.preventDefault();e.stopPropagation();t.classList.toggle("shown");return;}
   const b=e.target.closest(".trtog");if(b){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);(app||document).querySelectorAll(".tr").forEach(x=>x.classList.toggle("shown",on));}},true);
@@ -600,8 +864,8 @@ function addTrToggle(){const v=app&&app.querySelector(".view");if(!v||v.querySel
 new MutationObserver(()=>addTrToggle()).observe(document.getElementById("app"),{childList:true,subtree:false});
 
 
-const ROUTES={inicio:viewVerbos,repaso:vbSRS,familias:vbFams,habla:vbShadow,ed:vbEd,contexto:()=>vbQuiz("ctx"),quiz:()=>vbQuiz("forms"),tabla:vbTable};
-const NAVOF={inicio:"inicio",repaso:"repaso",familias:"familias",habla:"habla",tabla:"tabla",ed:"inicio",contexto:"inicio",quiz:"inicio"};
+const ROUTES={inicio:viewVerbos,repaso:vbSRS,familias:vbFams,hablar:viewHablar,habla:vbShadow,ed:vbEd,contexto:()=>vbQuiz("ctx"),quiz:()=>vbQuiz("forms"),tabla:vbTable};
+const NAVOF={inicio:"inicio",repaso:"repaso",familias:"familias",hablar:"hablar",habla:"hablar",tabla:"tabla",ed:"inicio",contexto:"inicio",quiz:"inicio"};
 function route(){stopMedia();QZ.ctx=null;const h=location.hash.slice(1);const v=ROUTES[h]?h:"inicio";document.querySelectorAll("[data-go]").forEach(b=>{if(b.dataset.go===NAVOF[v])b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});ROUTES[v]();scrollTo(0,0);}
 function go(v){if(location.hash==="#"+v)route();else location.hash=v;}
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
