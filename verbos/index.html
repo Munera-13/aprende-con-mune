@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#110C28"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Verbos con Mune</title>
+<meta name="description" content="Aprende verbos en inglés con repaso espaciado, familias de sonido y pronunciación. Hecho por David Callejas Munera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
+</head><body><style>
+:root{--bg:#110C28;--panel:#1C163C;--panel2:#272052;--line:#372F6B;--text:#F7F5FF;--muted:#ACA6DA;
+ --accent:#FFD23F;--accent-ink:#231800;--accent-deep:#C99712;--good:#58CC02;--bad:#FF4B4B;
+ --l4:#7BD389;--l5:#4CC9F0;--l6:#B388FF;--l7:#FF6FAE;--l10:#FFA94D;--l11:#9DB4FF;
+ --duo-green:#58CC02;--duo-green-d:#46A302;--duo-blue:#1CB0F6;--duo-blue-d:#1899D6;--duo-red:#FF4B4B;--duo-red-d:#EA2B2B;
+ --f-display:"Fredoka","Nunito",system-ui,sans-serif;--f-body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--text);margin:0}
+body{font:700 16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;min-height:100vh;
+ background:radial-gradient(900px 500px at 110% -10%,rgba(179,136,255,.2),transparent 60%),radial-gradient(800px 600px at -20% 10%,rgba(76,201,240,.14),transparent 60%),var(--bg);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:0;z-index:30;background:rgba(17,12,40,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);padding-top:env(safe-area-inset-top,0px)}
+.chart{height:4px;background:linear-gradient(90deg,var(--l7),var(--l6),var(--l5),var(--l4),var(--accent))}
+.toprow{display:flex;align-items:center;gap:10px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.brand .mune{width:44px;height:44px}
+.brand h1{font-size:22px;font-weight:700;line-height:1;white-space:nowrap}.brand h1 small{display:block;font:900 11px var(--f-body);letter-spacing:1.2px;text-transform:uppercase;color:var(--l6);margin-top:2px}
+[hidden]{display:none!important}
+.stats{display:flex;gap:6px}
+.pill{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 10px;font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+main{padding-top:18px;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:4px;padding:6px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:rgba(28,22,60,.94);backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(0,0,0,.5);max-width:740px;margin:0 auto}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:7px 2px;border-radius:14px;color:var(--muted);font-weight:900;font-size:11.5px}
+.nav button span{font-size:20px;line-height:1}
+.nav button[aria-current="page"]{color:var(--text);background:linear-gradient(180deg,rgba(179,136,255,.3),rgba(179,136,255,.08))}
+.view{display:flex;flex-direction:column;gap:16px;animation:fadeUp .25s ease-out}
+@keyframes fadeUp{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:16px;border:2px solid rgba(255,255,255,.12);background:var(--panel2);color:var(--text);box-shadow:0 4px 0 rgba(0,0,0,.35);font:900 14px var(--f-body);text-transform:uppercase;letter-spacing:.7px;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn.primary{background:linear-gradient(180deg,#FFE070,#FFC21A);border-color:#FFC21A;color:#231800;box-shadow:0 5px 0 var(--accent-deep)}
+.btn.good{background:var(--duo-green);border-color:var(--duo-green);color:#fff;box-shadow:0 4px 0 var(--duo-green-d)}
+.btn.ghost{background:rgba(255,255,255,.05);box-shadow:none;border-color:transparent;text-transform:none;letter-spacing:.2px;min-height:40px}
+.btn[aria-pressed="true"]{background:var(--duo-blue);border-color:var(--duo-blue);color:#fff;box-shadow:0 4px 0 var(--duo-blue-d)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.actbar{display:flex;align-items:center;gap:10px}
+.acthead{display:flex;gap:14px;align-items:center;padding:16px;border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 32%,transparent),rgba(28,22,60,.85) 70%);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent)}
+.acthead .ai{font-size:34px;width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:20px;background:color-mix(in srgb,var(--c) 28%,transparent);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.acthead h2{font-size:clamp(26px,7vw,34px);font-weight:700}
+.acthead p{color:var(--muted);font-weight:700}
+.eyebrow{font-weight:900;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:color-mix(in srgb,var(--ac,var(--accent)) 70%,#fff)}
+.panel{background:rgba(28,22,60,.85);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:18px}
+.modes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));counter-reset:md}
+.mode{display:grid;grid-template-columns:58px 1fr;column-gap:14px;row-gap:4px;align-items:center;text-align:left;color:var(--text);
+ background:color-mix(in srgb,var(--c) 14%,var(--panel));border:2px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#000);border-radius:20px;padding:14px 16px;transition:transform .1s}
+.mode::before{counter-increment:md;content:var(--ic,counter(md));grid-row:1/span 2;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 24px/1 var(--f-display);color:#fff;background:var(--c);box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+.mode h3{grid-column:2;font-size:20px}
+.mode p{grid-column:2;font-size:14.5px;color:color-mix(in srgb,var(--text) 72%,transparent)}
+.mode:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.tipgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.tipc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px}
+.tipc h4{font-size:18px;color:var(--accent);margin-bottom:4px}
+.tipc p{font-size:14.5px;color:color-mix(in srgb,var(--text) 80%,transparent)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;border-radius:999px;padding:6px 13px;border:2px solid rgba(255,255,255,.12);background:var(--panel);font-weight:900;font-size:13.5px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--l6);border-color:var(--l6);color:#160f2e}
+.search{flex:1;min-width:180px;background:var(--panel);border:2px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;color:var(--text);font:800 16px var(--f-body)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.vtile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--panel);border:2px solid rgba(255,255,255,.1);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 rgba(0,0,0,.3);color:var(--text)}
+.vtile b{font:600 21px var(--f-display)}
+.vtile .arrow{font-size:13.5px;color:var(--muted);font-weight:800}
+.known-badge{color:#89E219;font-weight:900;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase}
+.say{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.14);background:var(--panel2);color:var(--text);flex:none}
+.say svg{width:19px;height:19px}
+.say.speaking{border-color:var(--accent);color:var(--accent)}
+.wchips{display:flex;flex-wrap:wrap;gap:8px}
+.wchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-weight:900}
+.sheet-bg{position:fixed;inset:0;background:rgba(5,6,16,.72);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:760px){.sheet-bg{align-items:center}}
+.big{font:700 72px/1 var(--f-display);background:linear-gradient(180deg,#FFE070,#FF7A59);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* quiz */
+.qwrap{display:flex;flex-direction:column;gap:14px}
+.qbar{display:flex;align-items:center;gap:10px}
+.segbar{flex:1;display:flex;gap:4px}
+.segbar i{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.1)}
+.segbar i.ok{background:var(--duo-green)}.segbar i.no{background:var(--duo-red)}.segbar i.cur{background:var(--accent);box-shadow:0 0 10px rgba(255,210,63,.6)}
+.qcard{border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;border:2px solid transparent;background:linear-gradient(#1C163C,#1C163C) padding-box,linear-gradient(160deg,var(--c),rgba(255,255,255,.06) 50%) border-box;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.qkind{font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:12.5px;color:color-mix(in srgb,var(--c) 75%,#fff)}
+.qart{font-size:56px;text-align:center;line-height:1.1}
+.qtext{font:600 clamp(24px,6vw,32px)/1.2 var(--f-display)}
+.qsub{color:var(--muted);font-weight:800}
+.gap{display:inline-block;min-width:70px;border-bottom:3px dashed currentColor;margin:0 4px}
+.gap.fill{border-bottom-style:solid;color:#89E219;min-width:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:16px;border:2px solid rgba(255,255,255,.14);box-shadow:0 4px 0 rgba(255,255,255,.1);background:rgba(255,255,255,.04);font:800 17px var(--f-body);color:var(--text)}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(0,0,0,.25);font-size:13px;color:var(--muted);flex:none}
+.opts.locked .opt{pointer-events:none}
+.opt.right{border-color:var(--duo-green);background:rgba(88,204,2,.16);box-shadow:0 4px 0 var(--duo-green-d)}
+.opt.wrong{border-color:var(--duo-red);background:rgba(255,75,75,.15);box-shadow:0 4px 0 var(--duo-red-d);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.typein{display:flex;gap:8px}
+.typein input{flex:1;min-width:0;background:rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;color:var(--text);font:800 19px var(--f-body)}
+.typein input.right{border-color:var(--duo-green)}.typein input.wrong{border-color:var(--duo-red)}
+.why{border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;animation:up .2s ease-out}
+.why.ok{background:rgba(88,204,2,.14);border:2px solid rgba(88,204,2,.45)}.why.no{background:rgba(255,75,75,.12);border:2px solid rgba(255,75,75,.4)}
+.why strong{font:700 22px var(--f-display)}.why.ok strong{color:#89E219}.why.no strong{color:#FF7B7B}
+.pts{font:700 18px var(--f-display);color:var(--accent)}
+.result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.misslist{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left}
+.misslist div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 12px}
+/* Mune + cheer */
+.mune{display:block}
+.mune.idle{animation:mbob 2.2s ease-in-out infinite;transform-origin:50% 90%}
+.mune.idle .mwing,.mune.happy .mwing{animation:wave 1.2s ease-in-out infinite;transform-origin:60% 40%}
+.mune.happy{animation:mjump .6s cubic-bezier(.3,1.6,.5,1) 2}
+.mune.sad{transform:rotate(8deg);filter:grayscale(.35)}
+@keyframes mbob{50%{transform:translateY(-4px) rotate(-2deg)}}
+@keyframes wave{50%{transform:rotate(-14deg)}}
+@keyframes mjump{40%{transform:translateY(-18px) scale(1.05)}}
+.cheer{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(10,6,30,.45);pointer-events:none;animation:fadeUp .15s both}
+.cheer.out{opacity:0;transition:opacity .3s}
+.cbox{background:#fff;color:#2a2440;border-radius:26px;padding:26px 46px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:cpop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes cpop{from{transform:scale(.6);opacity:0}}
+.cbox .mune{width:120px;height:auto;margin-top:-70px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.cbox b{font:700 34px/1 var(--f-display)}.cbox small{color:#6b6480;font-weight:800;font-size:15px}
+.cheer.ok .cc,.cheer.ok .ck{stroke:#58CC02}.cheer.no .cc,.cheer.no .ck{stroke:#FF4B4B}
+.cc{fill:none;stroke-width:5}.ck{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:80}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:var(--accent);color:#231800;font-weight:900;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s,transform .2s;z-index:95;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hello{display:flex;gap:12px;align-items:center}
+.hello .mune{width:96px;height:auto;flex:none}
+.bubble{background:#fff;color:#231c3d;border-radius:18px;padding:12px 14px;font-weight:800;position:relative}
+.bubble::before{content:"";position:absolute;left:-8px;top:24px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.vbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:16px;padding:8px 10px;font-weight:900}
+.vbox select{flex:1;min-width:0;font:800 15px var(--f-body);color:var(--text);background:var(--panel2);border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:8px}
+.vbox .btn{min-height:38px}
+.rtools{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font:600 13px var(--f-display);padding:6px 0 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== Verbos ===== */
+.vbstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vbstats div{background:var(--panel);border:2px solid rgba(255,255,255,.08);border-radius:18px;padding:10px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.vbstats b{display:block;font:700 30px/1.1 var(--f-display);color:var(--accent)}
+.vbstats span{font-size:12.5px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.vbmeter{height:14px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.vbmeter i{display:block;height:100%;background:linear-gradient(90deg,#58CC02,#89E219);border-radius:99px}
+.vbcard{background:var(--panel);border:2px solid rgba(255,255,255,.1);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.vbcard.irr{border-color:color-mix(in srgb,var(--l7) 55%,transparent)}.vbcard.reg{border-color:color-mix(in srgb,var(--l5) 55%,transparent)}
+.vbtag{font-weight:900;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--l6)}
+.vbbase{font:700 clamp(46px,14vw,72px)/1 var(--f-display);text-align:center}
+.vbes{align-self:center;font-weight:800;color:var(--muted)}
+.vbask{text-align:center;font-weight:800}
+.vbforms{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:560px){.vbforms{grid-template-columns:repeat(4,1fr)}}
+.vbf{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);box-shadow:0 4px 0 rgba(0,0,0,.3);color:var(--text)}
+.vbf small{font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.vbf b{font:700 22px/1.15 var(--f-display);overflow-wrap:anywhere;text-align:center}
+.vbf em,.vbw em{font-style:normal;font-size:12.5px;font-weight:900;color:#FFC800;background:rgba(255,200,0,.12);border-radius:99px;padding:0 8px}
+.vbf:active,.vbw:active{transform:translateY(3px);box-shadow:none}
+.vbex{font-weight:800;font-size:16.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.2);border-radius:14px;padding:8px 8px 8px 14px}
+.vbex.big2{font:600 22px/1.3 var(--f-display);justify-content:center;text-align:center;background:none}
+.btn.bad{background:#FF4B4B;border-color:#FF4B4B;color:#fff;box-shadow:0 4px 0 #EA2B2B}
+#srsBtns .btn{flex:1}
+.vbmic{display:flex;flex-direction:column;align-items:center;gap:8px}
+.vbmicbtn{width:84px;height:84px;border-radius:50%;border:0;display:grid;place-items:center;background:#1CB0F6;color:#fff;box-shadow:0 6px 0 #1899D6,0 0 0 6px rgba(28,176,246,.15)}
+.vbmicbtn svg{width:38px;height:38px}
+.vbmicbtn.on{background:#FF4B4B;box-shadow:0 6px 0 #EA2B2B,0 0 0 10px rgba(255,75,75,.2);animation:vbpulse 1s infinite}
+@keyframes vbpulse{50%{box-shadow:0 6px 0 #EA2B2B,0 0 0 18px rgba(255,75,75,.08)}}
+.vbheard{text-align:center;font-weight:800;color:var(--muted);min-height:24px}
+.vbheard small{display:block;font-size:12.5px;margin-top:4px}
+.vbmarks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.vbmarks span{font:600 18px var(--f-display);padding:2px 10px;border-radius:10px}
+.vbmarks .ok{background:rgba(88,204,2,.18);color:#89E219}.vbmarks .no{background:rgba(255,75,75,.16);color:#FF7B7B;text-decoration:underline wavy}
+.vbsteps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0;counter-reset:st}
+.vbsteps li{counter-increment:st;font-weight:900;font-size:13px;background:rgba(255,255,255,.06);border-radius:99px;padding:4px 12px}
+.vbsteps li::before{content:counter(st)". ";color:var(--l7)}
+.vbfams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.vbfam{display:flex;flex-direction:column;gap:2px;text-align:left;padding:14px 16px;border-radius:20px;color:var(--text);background:color-mix(in srgb,var(--l5) 12%,var(--panel));border:2px solid color-mix(in srgb,var(--l5) 40%,transparent);box-shadow:0 5px 0 color-mix(in srgb,var(--l5) 50%,#000)}
+.vbfam b{font:600 20px var(--f-display)}.vbfam span{font-weight:900;color:#FFC800}.vbfam small{color:var(--muted);font-weight:800}
+.vbrows{display:flex;flex-direction:column;gap:8px}
+.vbrow{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:2px solid rgba(255,255,255,.08);border-radius:18px;padding:10px 12px}
+.vbrow.on{border-color:#1CB0F6;background:rgba(28,176,246,.1)}
+.vb3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vbw{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font:600 20px var(--f-display);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.vb3 .dot{color:var(--muted);font-weight:900}
+.vbed{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.vbedc{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px;border:2px solid}
+.vbedc.ed-t{background:rgba(28,176,246,.1);border-color:rgba(28,176,246,.5)}.vbedc.ed-d{background:rgba(88,204,2,.1);border-color:rgba(88,204,2,.5)}.vbedc.ed-id{background:rgba(255,150,0,.1);border-color:rgba(255,150,0,.5)}
+.vbeds{font:700 34px/1 var(--f-display)}
+.vbedc .wchip{padding:6px 12px;cursor:pointer;color:var(--text)}
+.vbdone{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.vbsheet{width:100%;max-width:620px;max-height:90vh;overflow:auto;background:var(--panel);border-radius:24px 24px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;animation:up .25s ease-out}
+@media (min-width:760px){.vbsheet{border-radius:24px}}
+.vbexs{display:flex;flex-direction:column;gap:6px}
+.vbview .search{font-weight:800}
+/* Español solo cuando lo pides */
+.tr:not(.shown){font-size:0!important;line-height:0;display:inline-block;vertical-align:middle;cursor:pointer}
+.tr:not(.shown)::before{content:"🇪🇸 Ver en español";display:inline-block;font:900 12px/1.6 var(--f-body);color:var(--muted);background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.22);border-radius:999px;padding:1px 10px;letter-spacing:.3px}
+.tr.shown{cursor:pointer;animation:up .2s ease-out}
+.wchip .tr:not(.shown)::before{content:"🇪🇸";padding:0 6px;border-style:solid}
+.trtog{display:inline-flex;align-items:center;gap:6px}
+.trtog[aria-pressed="true"]{background:var(--duo-blue,#1CB0F6)!important;border-color:var(--duo-blue,#1CB0F6)!important;color:#fff!important;box-shadow:0 4px 0 var(--duo-blue-d,#1899D6)!important}
+
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="mwred" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a3d"/><stop offset="1" stop-color="#d81f2a"/></linearGradient>
+ <linearGradient id="mwbelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a55"/><stop offset="1" stop-color="#ef3b36"/></linearGradient>
+ <linearGradient id="mwyel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ffb81c"/></linearGradient>
+ <linearGradient id="mwblu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8cff"/><stop offset="1" stop-color="#1450c8"/></linearGradient>
+ <linearGradient id="mwbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c2ff"/><stop offset="1" stop-color="#1e6fe0"/></linearGradient>
+ <g id="mwmacaw">
+  <!-- tail -->
+  <path d="M138 230 C128 270 120 300 112 330 L130 332 C138 300 148 268 156 236Z" fill="url(#mwblu)"/>
+  <path d="M152 232 C150 274 150 304 150 336 L168 334 C166 300 166 268 170 234Z" fill="url(#mwred)"/>
+  <!-- back wing -->
+  <path d="M98 134 C62 166 54 220 70 262 C90 246 106 222 116 196Z" fill="url(#mwblu)"/>
+  <path d="M100 132 C74 158 68 196 76 228 C92 212 106 190 114 168Z" fill="url(#mwyel)"/>
+  <path d="M102 132 C88 148 84 168 86 186 C98 176 108 160 112 146Z" fill="#ff4a3d"/>
+  <!-- body -->
+  <ellipse cx="150" cy="182" rx="66" ry="78" fill="url(#mwred)"/>
+  <ellipse cx="156" cy="196" rx="42" ry="56" fill="url(#mwbelly)"/>
+  <!-- feet + branch -->
+  <rect x="70" y="252" width="170" height="16" rx="8" fill="#8a5a36"/><rect x="200" y="246" width="6" height="12" rx="3" fill="#6d4426"/>
+  <g fill="#7d7f8a"><path d="M128 246 q-8 10 -2 14 q6 -2 8 -10z"/><path d="M138 248 q0 12 6 12 q4 -4 0 -12z"/><path d="M164 248 q-4 10 2 12 q6 -2 4 -12z"/><path d="M176 246 q4 10 10 10 q2 -6 -4 -12z"/></g>
+  <!-- head -->
+  <circle cx="156" cy="108" r="60" fill="url(#mwred)"/>
+  <path d="M130 54 C126 34 140 24 150 30 C148 40 152 48 156 52 C160 36 176 30 184 38 C176 44 174 52 176 60Z" fill="#ff4a3d"/>
+  <!-- face patch -->
+  <path d="M158 76 C186 66 214 80 214 104 C214 128 190 136 170 130 C152 124 146 96 158 76Z" fill="#fff8f3"/>
+  <g stroke="#f2a6ad" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M170 118 q10 4 20 2"/><path d="M166 124 q10 5 22 3"/><path d="M176 112 q8 3 16 1"/></g>
+  <!-- eye -->
+  <circle cx="182" cy="96" r="15" fill="#fff"/><circle cx="184" cy="97" r="11" fill="#1a1214"/><circle cx="188" cy="92" r="4.5" fill="#fff"/><circle cx="180" cy="102" r="2" fill="#fff" opacity=".8"/>
+  <path d="M168 84 q14 -8 30 0" stroke="#1a1214" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+  <!-- cheek -->
+  <ellipse cx="158" cy="122" rx="9" ry="6" fill="#ff9fb0" opacity=".8"/>
+  <!-- beak -->
+  <path d="M206 96 C236 88 254 112 246 146 C240 134 228 126 212 126 C206 118 204 106 206 96Z" fill="#f6ecdc" stroke="#d8c8ae" stroke-width="2"/>
+  <path d="M214 92 C224 92 232 98 236 106" stroke="#2b2126" stroke-width="2.5" fill="none" opacity=".25"/>
+  <path d="M210 126 C226 126 238 136 236 148 C222 152 210 144 206 132Z" fill="#2b2126"/>
+  <!-- front wing (waving) -->
+  <g class="mwing" transform="translate(14 46) rotate(12 200 170)">
+   <path d="M196 158 C224 142 252 112 268 80 C276 98 270 120 258 136 C250 150 230 166 206 178Z" fill="url(#mwblu)"/>
+   <path d="M196 158 C220 146 240 126 252 106 C256 122 250 138 240 148 C230 160 216 168 202 172Z" fill="url(#mwyel)"/>
+   <path d="M196 158 C210 152 222 142 230 132 C232 146 222 158 206 166Z" fill="#ff4a3d"/>
+  </g>
+ </g>
+</defs></svg>
+<header class="top"><div class="chart"></div><div class="wrap toprow">
+ <div class="brand"><svg class="mune idle" viewBox="-10 -40 380 400" aria-hidden="true"><use href="#mwmacaw"/></svg><h1>Verbos<small>con Mune</small></h1></div>
+ <div class="stats"><span class="pill" title="XP">⭐ <span id="sXp">0</span></span><span class="pill" title="Días seguidos">🔥 <span id="sDays">0</span></span><span class="pill" title="Verbos dominados">✅ <span id="sMast">0</span></span></div></div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap">Verbos con Mune · David Callejas Munera</footer>
+<nav class="nav" aria-label="Secciones">
+ <button data-go="inicio"><span>🏠</span>Inicio</button><button data-go="repaso"><span>🔁</span>Repaso</button><button data-go="familias"><span>🎵</span>Familias</button><button data-go="habla"><span>🎤</span>Habla</button><button data-go="tabla"><span>📋</span>Tabla</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== Verbos con Mune · David Callejas Munera ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=(a,n)=>shuffle(a).slice(0,Math.max(0,n));
+const pickOne=a=>a[Math.random()*a.length|0];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' /]+/g," ").replace(/\s+/g," ").trim();
+const app=$("#app");
+/* ---------- progreso ---------- */
+const KEY="verbos-mune-v1";
+const DEF=()=>({xp:0,streak:0,best:0,days:[],vb:{},acts:{},miss:{},updatedAt:0});
+function loadLocal(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(DEF(),JSON.parse(r));}catch(e){}return DEF();}
+let S=loadLocal(),dbDoc=null,saveT=null,saving=false,again=false;
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(saveT);saveT=setTimeout(flush,1500);renderStats();}
+async function flush(){if(!dbDoc)return;if(saving){again=true;return;}saving=true;try{await dbDoc.set(JSON.parse(JSON.stringify(S)));}catch(e){}saving=false;if(again){again=false;flush();}}
+(async()=>{try{if(!window.claude||!claude.use)return;const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;const id=await user.id();if(!id)return;
+  const doc=db.doc("data/users/"+id+"/verbos");const snap=await Promise.race([doc.get(),new Promise((_,r)=>setTimeout(()=>r("t"),10000))]);dbDoc=doc;
+  const remote=snap.exists?snap.data():null;if(remote&&(remote.updatedAt||0)>(S.updatedAt||0)){S=Object.assign(DEF(),remote);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}renderStats();if(!QZ.ctx)route();}else if(S.updatedAt)flush();}catch(e){}})();
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();};
+const ymd=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+function studied(){if(!S.days.includes(todayStr()))S.days.push(todayStr());if(S.days.length>400)S.days=S.days.slice(-400);}
+function dayStreak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(todayStr()))d.setDate(d.getDate()-1);for(;;){if(set.has(ymd(d))){n++;d.setDate(d.getDate()-1);}else break;}return n;}
+const level=()=>Math.floor(S.xp/150)+1;
+function addXP(n){const b=level();S.xp+=n;if(level()>b){toast("¡Subiste a nivel "+level()+"!");setTimeout(()=>{confetti();sfx.win();},300);}}
+function renderStats(){const x=$("#sXp");if(!x)return;x.textContent=S.xp;$("#sDays").textContent=dayStreak();$("#sMast").textContent=Object.values(S.vb||{}).filter(r=>r.box>=4).length;}
+/* ---------- sonidos y festejos ---------- */
+let SFX=true,AC=null;
+function tone(seq){if(!SFX)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime+.01;
+  seq.forEach(([f,d,st])=>{const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+st);g.gain.exponentialRampToValueAtTime(.16,t0+st+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+st+d);o.connect(g);g.connect(AC.destination);o.start(t0+st);o.stop(t0+st+d+.05);});}catch(e){}}
+const sfx={ok:()=>tone([[660,.12,0],[990,.2,.09]]),no:()=>tone([[240,.2,0],[180,.26,.1]]),win:()=>tone([[523,.14,0],[659,.14,.12],[784,.14,.24],[1047,.32,.36]]),tap:()=>tone([[900,.04,0]])};
+const MUNE=(cls="")=>`<svg class="mune ${cls}" viewBox="-10 -40 380 400" aria-hidden="true"><use href="#mwmacaw"/></svg>`;
+let cheerT=null,toastT=null;
+function cheer(ok,title){const old=$("#cheer");if(old)old.remove();clearTimeout(cheerT);const d=document.createElement("div");d.id="cheer";d.className="cheer "+(ok?"ok":"no");
+  d.innerHTML=`<div class="cbox">${MUNE(ok?"happy":"sad")}<svg viewBox="0 0 80 80" width="56" height="56"><circle cx="40" cy="40" r="34" class="cc"/>${ok?'<path d="M24 41 L36 53 L58 29" class="ck"/>':'<path d="M28 28 L52 52 M52 28 L28 52" class="ck"/>'}</svg><b>${esc(title||(ok?"Excelente":"Try again"))}</b><small>${ok?pickOne(["Very good!","Great job!","Well done!","Perfect!"]):pickOne(["Keep trying!","Almost!","You can do it!"])}</small></div>`;
+  document.body.appendChild(d);cheerT=setTimeout(()=>{d.classList.add("out");setTimeout(()=>d.remove(),300);},ok?1000:1200);}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2000);}
+function confetti(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;}catch(e){}
+  const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);const W=innerWidth,H=innerHeight,dpr=devicePixelRatio||1;c.width=W*dpr;c.height=H*dpr;
+  const x=c.getContext("2d");x.scale(dpr,dpr);const cols=["#FFD23F","#FF6FAE","#4CC9F0","#7BD389","#B388FF","#FF8A5B"];
+  const P=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*120,y:H*.38,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*cols.length|0]}));
+  let t=0;(function f(){t++;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.34;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});if(t<120)requestAnimationFrame(f);else c.remove();})();}
+/* ---------- voz ---------- */
+let tts=null,enVoice=null;const synth=("speechSynthesis" in window)?window.speechSynthesis:null;
+(async()=>{try{if(window.claude&&claude.use){tts=await claude.use("tts");}}catch(e){}})();
+let KEEP_U=null;
+function speakP(text,rate=.9){text=String(text).replace(/_{2,}/g,"blank");
+  return new Promise(res=>{let done=false;const tm=setTimeout(()=>fin(),1800+text.length*95/rate);function fin(){if(done)return;done=true;clearTimeout(tm);res();}
+    const viaTTS=()=>{if(tts)tts.speak(text,{language:"en",rate:Math.min(1.5,Math.max(.7,rate))}).then(fin,fin);else fin();};
+    if(synth&&(enVoice||!tts)){try{const busy=synth.speaking||synth.pending;if(busy)synth.cancel();const u=new SpeechSynthesisUtterance(text);KEEP_U=u;let started=false;
+      u.lang="en-US";if(enVoice)u.voice=enVoice;u.rate=rate;u.onstart=()=>{started=true;};u.onend=fin;u.onerror=ev=>{if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))fin();else if(!started&&tts){viaTTS();}else fin();};
+      const go=()=>{try{if(synth.paused)synth.resume();synth.speak(u);}catch(e){viaTTS();}};if(busy)setTimeout(go,80);else go();
+      setTimeout(()=>{if(!started&&!done&&tts){try{synth.cancel();}catch(e){}viaTTS();}},1500);return;}catch(e){}}
+    viaTTS();});}
+function hush(){try{if(synth)synth.cancel();}catch(e){}try{if(tts)tts.stop();}catch(e){}}
+const SPK_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const MIC_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const sayBtn=(t,label)=>`<button class="say" data-say="${esc(t)}" aria-label="Escuchar ${esc(label||t)}">${SPK_I}</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();b.classList.add("speaking");setTimeout(()=>b.classList.remove("speaking"),1400);speakP(b.dataset.say,.85);}},true);
+let DIC=null;
+(async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use("dictation");if(!d)return;DIC=d;
+  d.onPartial(({text})=>{if(MIC.hook)MIC.hook("partial",{text});});d.onFinal(({text})=>{if(MIC.hook)MIC.hook("final",{text});});
+  d.onState(({state})=>{const w=MIC.st||"idle";MIC.st=state;if(MIC.hook)MIC.hook("state",{state,was:w});});}catch(e){}})();
+/* ---------- quiz ---------- */
+const QZ={ctx:null,list:[],i:0,ok:0,score:0,res:[],misses:[],o:{},streak:0};
+function qzStart(ctx,list,o={}){Object.assign(QZ,{ctx,list,i:0,ok:0,score:0,res:[],misses:[],o,counted:false});qzDraw();}
+function qzDraw(){const box=$("#qz");if(!box)return;if(QZ.i>=QZ.list.length)return qzResult();const q=QZ.list[QZ.i];QZ.answered=false;
+  const body=q.type==="input"?`<form class="typein" id="tf"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí" aria-label="Tu respuesta"><button class="btn primary" type="submit">Revisar</button></form>`
+    :`<div class="opts" id="opts">${q.opts.map((o,i)=>`<button class="opt" data-o="${i}"><span class="k">${"abcd"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+  box.innerHTML=`<div class="qwrap"><div class="qbar"><button class="btn ghost" id="qexit" aria-label="Salir">✕</button><div class="segbar">${QZ.list.map((_,k)=>`<i class="${QZ.res[k]===true?"ok":QZ.res[k]===false?"no":k===QZ.i?"cur":""}"></i>`).join("")}</div><span class="pill">⭐ ${QZ.score}</span></div>
+   <div class="qcard" style="--c:${q.c}"><div class="row" style="justify-content:space-between"><span class="qkind">${q.kind}</span><span class="muted">${QZ.i+1}/${QZ.list.length}</span></div>
+    ${q.art?`<div class="qart">${q.art}</div>`:""}<div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:12px"><div class="qtext" style="flex:1;min-width:0">${q.text}</div>${q.say?sayBtn(q.say,"audio"):""}</div>
+    ${q.sub?`<div class="qsub">${q.sub}</div>`:""}${body}<div id="why"></div></div></div>`;
+  $("#qexit").onclick=()=>{QZ.ctx=null;hush();(QZ.o.exit||route)();};
+  if(q.type==="input"){$("#tf").onsubmit=e=>{e.preventDefault();const v=$("#tin").value;if(!v.trim())return;qzAnswer(q.ans.some(a=>norm(a)===norm(v)),null,v);};setTimeout(()=>{const t=$("#tin");if(t)t.focus();},60);}
+  else $("#opts").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>qzAnswer(+b.dataset.o===q.ans,+b.dataset.o));
+  if(q.auto&&q.say)setTimeout(()=>{if(QZ.list[QZ.i]===q)speakP(q.say,.85);},400);}
+function qzAnswer(ok,chosen,typed){if(QZ.answered)return;QZ.answered=true;const q=QZ.list[QZ.i];QZ.res[QZ.i]=ok;let gained=0;
+  if(ok){QZ.ok++;S.streak++;S.best=Math.max(S.best,S.streak);gained=10+Math.min(S.streak-1,5)*2;QZ.score+=gained;addXP(gained);sfx.ok();if([5,10,15,20].includes(S.streak))setTimeout(()=>toast("🔥 ¡Racha de "+S.streak+"!"),200);}
+  else{S.streak=0;QZ.misses.push(q);sfx.no();if(q.key)S.miss[q.key]=(S.miss[q.key]||0)+1;}
+  cheer(ok);studied();save();
+  if(q.type==="input"){const t=$("#tin");t.classList.add(ok?"right":"wrong");t.readOnly=true;$("#tf button").hidden=true;}
+  else{const o=$("#opts");o.classList.add("locked");o.children[q.ans].classList.add("right");if(!ok&&chosen!=null)o.children[chosen].classList.add("wrong");}
+  if(q.fill){const g=$("#qz .gap");if(g){g.textContent=q.fill;g.classList.add("fill");}}
+  const last=QZ.i===QZ.list.length-1;
+  $("#why").innerHTML=`<div class="why ${ok?"ok":"no"}"><div class="row" style="justify-content:space-between"><strong>${ok?pickOne(["¡Exacto!","¡Bien, bro!","¡Correcto!","¡Eso!"]):"Casi…"}</strong>${ok?`<span class="pts">+${gained}</span>`:""}</div>${!ok&&q.type==="input"?`<p>Correcta: <b>${esc(q.ans[0])}</b>${typed?` · tú: <s>${esc(typed)}</s>`:""}</p>`:""}<p>${q.why||""}</p></div>
+   <div class="row" style="margin-top:12px"><button class="btn primary" id="qnext" style="flex:1">${last?"Ver resultado":"Siguiente"}</button></div>`;
+  speakP(q.after||q.show,.85);$("#qnext").onclick=()=>{QZ.i++;qzDraw();};$("#why").scrollIntoView({behavior:"smooth",block:"nearest"});}
+function qzResult(){const box=$("#qz");const pct=Math.round(QZ.ok/QZ.list.length*100);
+  if(!QZ.counted){QZ.counted=true;if(QZ.o.onDone)QZ.o.onDone(pct);if(pct>=80)setTimeout(()=>{confetti();sfx.win();},150);}
+  box.innerHTML=`<div class="panel result">${MUNE(pct>=60?"happy":"sad")}<div class="big">${pct}%</div><h2>${pct===100?"¡Perfecto!":pct>=80?"¡Muy bien!":pct>=60?"Vas bien":"A repasar"}</h2><p class="muted">${QZ.ok} de ${QZ.list.length} correctas</p>
+   ${QZ.misses.length?`<div class="misslist"><b>Repasa estos:</b>${QZ.misses.map(q=>`<div>${q.why||esc(q.show)}</div>`).join("")}</div>`:""}
+   <div class="row" style="width:100%"><button class="btn" id="qback" style="flex:1">Salir</button>${QZ.misses.length?`<button class="btn primary" id="qmiss" style="flex:1">Repetir errores</button>`:""}</div></div>`;
+  $("#qback").onclick=()=>{QZ.ctx=null;(QZ.o.exit||route)();};const m=$("#qmiss");if(m)m.onclick=()=>qzStart(QZ.ctx,shuffle(QZ.misses),QZ.o);}
+function stopMedia(){hush();if(typeof micStop==="function")micStop();}
+
+const VVERBS=[["act","acts","acted","acted","acting","actuar",0,"4A","Lynn","in the theater"],["agree","agrees","agreed","agreed","agreeing","estar de acuerdo",0,"4A","Lynn","with Norman"],["be","is","was / were","been","being","ser / estar",1,"4A+4B","She","at the theater"],["begin","begins","began","begun","beginning","empezar",1,"4B","","the class"],["bite","bites","bit","bitten","biting","morder",1,"4B","","the sandwich"],["break","breaks","broke","broken","breaking","romper",1,"4B","","the glass"],["bring","brings","brought","brought","bringing","traer",1,"4B","","the luggage"],["buy","buys","bought","bought","buying","comprar",1,"4A+4B","They","ice cream"],["care","cares","cared","cared","caring","importarle (care for = querer a)",0,"4A","She","for her friends"],["catch","catches","caught","caught","catching","atrapar, tomar (transporte)",1,"4B","","the bus"],["come","comes","came","come","coming","venir",1,"4A+4B","Lynn","to class"],["cut","cuts","cut","cut","cutting","cortar",1,"4A+4B","He","the bread"],["do","does","did","done","doing","hacer",1,"4B","","the shopping"],["drink","drinks","drank","drunk","drinking","beber",1,"4A+4B","Karen","coke"],["eat","eats","ate","eaten","eating","comer",1,"4A+4B","We","tacos"],["feel","feels","felt","felt","feeling","sentir(se)",1,"4A+4B","I","tired"],["fight","fights","fought","fought","fighting","pelear",1,"4B","","back"],["find","finds","found","found","finding","encontrar",1,"4B","","the hotel"],["forget","forgets","forgot","forgotten","forgetting","olvidar",1,"4A+4B","Matt","the keys"],["get","gets","got","gotten","getting","obtener / conseguir",1,"4A+4B","She","a new phone"],["give","gives","gave","given","giving","dar",1,"4B","","a gift"],["go","goes","went","gone","going","ir",1,"4A+4B","They","to the park"],["grow","grows","grew","grown","growing","crecer",1,"4B","","a lot"],["guess","guesses","guessed","guessed","guessing","adivinar / suponer",0,"4A","I","the answer"],["have","has","had","had","having","tener",1,"4A","We","time to eat"],["hear","hears","heard","heard","hearing","oír, escuchar",1,"4B","","a noise"],["hit","hits","hit","hit","hitting","golpear",1,"4B","","a tree"],["hurry","hurries","hurried","hurried","hurrying","apurarse (hurry up)",0,"4A","We","to the park"],["hurt","hurts","hurt","hurt","hurting","lastimar, doler",1,"4B","","the paramedic"],["insist","insists","insisted","insisted","insisting","insistir",0,"4A","Matt","on paying"],["keep","keeps","kept","kept","keeping","guardar / mantener",1,"4A+4B","Matt","the coke in the kitchen"],["know","knows","knew","known","knowing","saber, conocer",1,"4B","","the answer"],["lay","lays","laid","laid","laying","poner, colocar",1,"4B","","the form on the counter"],["leave","leaves","left","left","leaving","irse / salir / dejar",1,"4A+4B","Norman","early"],["live","lives","lived","lived","living","vivir",0,"4A","They","in New York"],["lose","loses","lost","lost","losing","perder",1,"4B","","the map"],["make","makes","made","made","making","hacer (fabricar)",1,"4A+4B","My mom","a cake"],["meet","meets","met","met","meeting","conocer / reunirse",1,"4A+4B","I","Lynn"],["paint","paints","painted","painted","painting","pintar",0,"4A","Frida Kahlo","self-portraits"],["pay","pays","paid","paid","paying","pagar",1,"4B","","the bill"],["pick up","picks up","picked up","picked up","picking up","recoger (a alguien)",1,"4A","Matt","Lynn at the theater"],["play","plays","played","played","playing","jugar",0,"4A","They","soccer"],["put","puts","put","put","putting","poner",1,"4A+4B","She","the book on the table"],["run","runs","ran","run","running","correr",1,"4A+4B","We","in the park"],["say","says","said","said","saying","decir",1,"4A+4B","He","hello"],["see","sees","saw","seen","seeing","ver",1,"4B","","the Golden Gate Bridge"],["sell","sells","sold","sold","selling","vender",1,"4B","","the car"],["send","sends","sent","sent","sending","enviar",1,"4A+4B","Karen","a message"],["shine","shines","shone","shone","shining","brillar",1,"4A","The sun","all day"],["shout","shouts","shouted","shouted","shouting","gritar (shout at = gritarle a)",0,"4A","Karen","at Lynn"],["sit","sits","sat","sat","sitting","sentarse",1,"4A+4B","Lynn","by the window"],["speak","speaks","spoke","spoken","speaking","hablar",1,"4B","","English"],["spell","spells","spelled","spelled","spelling","deletrear",0,"4A","He","his name"],["spend","spends","spent","spent","spending","gastar, pasar (tiempo)",1,"4B","","a week in New York"],["spill","spills","spilled","spilled","spilling","derramar",0,"4A","Lynn","coffee on Norman"],["stand","stands","stood","stood","standing","estar de pie / pararse",1,"4A+4B","They","in line"],["starve","starves","starved","starved","starving","morirse de hambre",0,"4A","The plants","without water"],["study","studies","studied","studied","studying","estudiar",0,"4A","She","English"],["sweep","sweeps","swept","swept","sweeping","barrer",1,"4A+4B","I","the kitchen"],["take","takes","took","taken","taking","tomar / llevar",1,"4A+4B","We","the bus"],["teach","teaches","taught","taught","teaching","enseñar",1,"4A+4B","Matt","English"],["tell","tells","told","told","telling","decir / contar",1,"4A+4B","She","the truth"],["think","thinks","thought","thought","thinking","pensar",1,"4A+4B","I","about you"],["try","tries","tried","tried","trying","intentar",0,"4A","He","again"],["type","types","typed","typed","typing","teclear / escribir a máquina",0,"4A","Karen","the letter"],["understand","understands","understood","understood","understanding","entender",1,"4B","","the directions"],["visit","visits","visited","visited","visiting","visitar",0,"4A","She","Mexico City"],["wash","washes","washed","washed","washing","lavar",0,"4A","We","the dishes"],["wear","wears","wore","worn","wearing","usar (ropa)",1,"4A+4B","He","a jacket"],["win","wins","won","won","winning","ganar",1,"4A+4B","Our team","the game"],["work","works","worked","worked","working","trabajar",0,"4A","I","on Monday"],["write","writes","wrote","written","writing","escribir",1,"4A+4B","Lynn","a letter"]];
+const VVOCAB=[["alphabet","alfabeto","The English alphabet has 26 letters.","4A · L2"],["vowel","vocal","A, E, I, O and U are vowels.","4A · L2"],["consonant","consonante","B, C and D are consonants.","4A · L2"],["capital","mayúscula (letra)","A name starts with a capital letter.","4A · L2"],["lowercase","minúscula","Use lowercase letters after the first one.","4A · L2"],["comma","coma","Don't abuse commas.","4A · L2"],["period","punto final","Use a period at the end of an idea.","4A · L2"],["punctuation","puntuación","Punctuation makes a text easy to read.","4A · L2"],["spell","deletrear","Can you spell your name?","4A · L2"],["task","tarea","It will be an easy task.","4A · L2"],["this is","este es / esta es","This is Matt. He is American.","4A · L3"],["American","estadounidense","He is American.","4A · L3"],["young","joven","He's not old. He's young.","4A · L3"],["too","también (al final)","She's American too.","4A · L3"],["miss","señorita","I'm sorry, miss. Are you okay?","4A · L3"],["sir","señor","It's okay, sir. I'm Lynn.","4A · L3"],["friends","amigos","They're Karen and Norman. We are friends.","4A · L3"],["it's nice to meet you","mucho gusto (en conocerte)","It's nice to meet you, Lynn.","4A · L3"],["secretary","secretaria / secretario","Karen is a secretary.","4A · L3"],["very","muy","She's very pretty.","4A · L3"],["hungry","con hambre","Are you hungry, Norman?","4A · L3"],["starving","muriéndose de hambre","Yes, I'm very hungry. We are starving.","4A · L3"],["from","de (origen)","He's from New York.","4A · L3"],["near","cerca","That restaurant is very near.","4A · L4"],["right there","justo ahí","It's that restaurant right there.","4A · L4"],["let's go","vámonos","Okay, let's go.","4A · L4"],["university","universidad","He's a student at the university.","4A · L4"],["street","calle","She's in the street.","4A · L4"],["corner of","esquina de","It's on the corner of the street.","4A · L4"],["right now","ahora mismo","Right now, she's in the street.","4A · L5"],["law","derecho (carrera) / ley","Norman is a law student.","4A · L5"],["intelligent","inteligente","He's very intelligent.","4A · L5"],["drink","bebida","Your drink is cold.","4A · L5"],["cold","frío","Your drink is cold.","4A · L5"],["hot","caliente","Mine is hot.","4A · L5"],["pieces","pedazos / piezas","Whose pieces of toast are they?","4A · L5"],["toast","pan tostado","There are four pieces of toast.","4A · L5"],["only","solo / únicamente","There is only one cup of tea.","4A · L5"],["glass","vaso","There's no glass of Pepsi on the table.","4A · L5"],["coke","refresco de cola","Whose coke is this?","4A · L5"],["any","nada de / algún","There isn't any cream in his tea.","4A · L6"],["knife","cuchillo","I need that knife. Excuse me.","4A · L6"],["all right","bien","Are you all right?","4A · L6"],["careless","descuidado","Your girlfriend is careless.","4A · L6"],["rude","grosero","She's so rude!","4A · L6"],["shouting at","gritándole a","She's shouting at me.","4A · L6"],["spilling","derramando","She's spilling coffee on him.","4A · L6"],["leaving","yéndose","Why are you leaving?","4A · L6"],["because","porque","We are leaving because Karen is angry.","4A · L6"],["about","por / acerca de","I'm so sorry about you and Karen.","4A · L6"],["theater","teatro","I'm going to the theater.","4A · L6"],["together","juntos","Let's go together.","4A · L7"],["by the way","por cierto","By the way, Norman is usually very nice.","4A · L7"],["usually","normalmente","Norman is usually very nice.","4A · L7"],["maybe","tal vez","Maybe, but Karen is very rude.","4A · L7"],["shining","brillando","Yes, but the sun is shining.","4A · L7"],["guys","chicos (amigos)","Hi, guys. What are you doing here?","4A · L7"],["just","solo / nada más","We're just going to the store.","4A · L7"],["sure","claro","Sure, let's go together.","4A · L7"],["cents","centavos","Those candies are thirty-five cents.","4A · L7"],["pick up","recoger (a alguien)","I'm going to the theater to pick up Lynn.","4A · L7"],["that sounds like a good idea","suena a buena idea","That sounds like a good idea.","4A · L7"],["have","tener","We have time to eat.","4A · L8"],["live","vivir","Do Karen and Norman live in Los Angeles?","4A · L8"],["some","algo de / unos","For lunch, I have some ham and cheese.","4A · L8"],["also","también","I also have some hot dogs.","4A · L8"],["can","lata","I have a can of tuna fish.","4A · L8"],["catsup","catsup (ketchup)","Do you have any catsup, Matt?","4A · L8"],["of course","por supuesto","Of course I do. It's in the kitchen.","4A · L8"],["kitchen","cocina","It's in the kitchen.","4A · L8"],["lettuce","lechuga","I want some lettuce and tomato.","4A · L8"],["dessert","postre","There is fruit for dessert.","4A · L8"],["keep","guardar","I keep the coke there by the stove.","4A · L9"],["by","junto a","I keep the coke by the stove.","4A · L9"],["stove","estufa","The coke is by the stove.","4A · L9"],["Empire State Building","edificio Empire State","Karen works at the Empire State Building.","4A · L9"],["after","después de","What do you want to do after lunch?","4A · L10"],["dishes","trastes / platos","We wash the dishes today.","4A · L10"],["insist","insistir","If you insist.","4A · L10"],["agree","estar de acuerdo","I agree with Norman.","4A · L10"],["glad","contento","I'm glad you agree with Norman.","4A · L10"],["fair","justo","It's not fair. I need some help.","4A · L10"],["birth","nacimiento","Robert has lived in Guadalajara since birth.","4B · L23"],["medium height","estatura media","He is a thin man of medium height.","4B · L23"],["couple","pareja","An American couple got into his taxi.","4B · L23"],["golden","de oro (golden opportunity)","It was a golden opportunity to practice his English.","4B · L23"],["starring","protagonizada por","It's playing at the Degollado Theater, starring Lynn Wood.","4B · L23"],["discovered","descubrió","He discovered that the couple was visiting Mexico.","4B · L23"],["clearly","claramente","Where did he learn to speak English so clearly?","4B · L23"],["though","sin embargo","If you want to study the culture in person, though, go to New York.","4B · L23"],["stated","afirmó","\"I'll do it!\" Robert stated.","4B · L23"],["soon afterwards","poco después","Soon afterwards, Robert made all of the preparations.","4B · L23"],["immigration area","área de migración","The officer in the immigration area helped him.","4B · L24"],["counter","mostrador","Take your documents to the counter down the hall.","4B · L24"],["hall","pasillo","The counter is down the hall.","4B · L24"],["bored","aburrido","He saw a bored-looking inspector.","4B · L24"],["noticed","notó","He noticed that the inspector wasn't paying attention.","4B · L24"],["paying attention","poniendo atención","The inspector wasn't paying attention.","4B · L24"],["louder","más fuerte (voz)","He spoke a little louder.","4B · L24"],["figured","supuso","He figured that it was the correct way to answer.","4B · L24"],["when in Rome, do as the Romans do","a donde fueres, haz lo que vieres","\"When in Rome, do as the Romans do,\" he said to himself.","4B · L24"],["greeted","saludó","The inspector greeted him with a smile.","4B · L24"],["smile","sonrisa","He greeted him with a smile.","4B · L24"],["poor","pobre","Poor Robert didn't understand.","4B · L24"],["embarrassed","avergonzado","He left the immigration area embarrassed.","4B · L24"],["towards","hacia","They ran towards each other.","4B · L24"],["suddenly","de repente","Robert stopped suddenly at a vending machine.","4B · L25"],["vending machine","máquina expendedora","He wanted to buy a soda from a vending machine.","4B · L25"],["brand","marca","It was a brand of soda not found in Mexico.","4B · L25"],["satellite","televisión satelital","I saw it recently on satellite.","4B · L25"],["clan","clan (familia grande)","The entire Delacruz clan yelled, \"Surprise!\"","4B · L25"],["signaled","hizo señas","She signaled the kid to come out from under a table.","4B · L25"],["searching","buscando","I'm searching for my pet.","4B · L25"],["beard","barba","He saw a man with a beard and glasses.","4B · L25"],["state","estado (de ánimo)","Being embarrassed was going to be his normal state.","4B · L25"],["looked through","hojeó","Robert looked through the New York Times.","4B · L25"],["ads","anuncios","He saw many ads for things that were on sale.","4B · L25"],["on sale","en oferta","Many things were on sale.","4B · L25"],["tiring","agotador","Robert had a very tiring first day in New York.","4B · L26"],["lay","se quedó acostado","He lay in bed watching TV.","4B · L26"],["brainwashed","con el cerebro lavado","Robert had been so easily brainwashed.","4B · L26"],["knocked on","tocó (la puerta)","I knocked on the door, but it was already open.","4B · L26"],["newspaper","periódico","I'll start reading the newspaper.","4B · L26"],["cheerfully","alegremente","Robert answered cheerfully.","4B · L26"],["fought back","contestó / se defendió","Robert fought back, \"The look is the key to success.\"","4B · L26"],["success","éxito","The look is the key to success.","4B · L26"],["cool","genial, de moda","A person must buy everything to be cool.","4B · L26"],["gave up","se rindió","Sebastian gave up and exclaimed, \"Okay, whatever.\"","4B · L26"],["get off","bajarse (del transporte)","We can get off at Times Square.","4B · L27"],["token counter","taquilla de fichas","You can buy them at the token counter.","4B · L27"],["fare","tarifa, pasaje","In Guadalajara the fare was much cheaper.","4B · L27"],["characters","personajes (gente rara)","He was surprised by the characters on the train.","4B · L27"],["dangerous","peligroso","New York isn't the most dangerous city anymore.","4B · L27"],["Wall Street","Wall Street (zona financiera)","They visited Wall Street.","4B · L27"],["Carnegie Hall","Carnegie Hall (sala de conciertos)","They visited Carnegie Hall.","4B · L27"],["Madison Square Garden","Madison Square Garden (arena)","They visited Madison Square Garden.","4B · L27"],["observation deck","mirador","While on the observation deck, Robert looked down.","4B · L27"],["dizzy","mareado","Robert began feeling dizzy.","4B · L27"],["vomiting","vomitando","I feel like vomiting!","4B · L27"],["recovering","recuperándose","Robert was still recovering in bed.","4B · L27"],["come along","acompañar","You're welcome to come along.","4B · L27"],["grocery cart","carrito del súper","He put the six-pack into his grocery cart.","4B · L28"],["reached","estiró la mano","Robert reached for another shelf.","4B · L28"],["shelf","estante","He reached for another shelf.","4B · L28"],["reminded","le recordó","Irene reminded him to read the contents.","4B · L28"],["label","etiqueta","Robert took a look at the label.","4B · L28"],["aspartame","aspartame (endulzante)","The drink contained aspartame.","4B · L28"],["afraid","con miedo","Aren't you afraid?","4B · L28"],["terrorists","terroristas","All Arabians aren't terrorists.","4B · L28"],["turban","turbante","A man wearing a white turban welcomed them.","4B · L28"],["nervously","nerviosamente","\"I would like a falafel,\" Robert said nervously.","4B · L28"],["stuffed","relleno","Two of them, stuffed with cheese and black olives.","4B · L28"],["window-shopping","ver aparadores","They decided to do some window-shopping.","4B · L29"],["mannequin","maniquí","Robert noticed a very realistic mannequin.","4B · L29"],["skimpy","diminuto","The mannequin was wearing a skimpy bikini.","4B · L29"],["warn","advertir","Irene tried to warn him.","4B · L29"],["tripped","tropezó","He tripped over the fence.","4B · L29"],["summersault","voltereta","He executed a perfect summersault.","4B · L29"],["elbow","codo","He landed on his elbow.","4B · L29"],["unconscious","inconsciente","Robert lay on the ground unconscious.","4B · L29"],["killed","mató","Now we've killed you!","4B · L29"],["diagnosed","diagnosticado","Robert was diagnosed with a mild concussion.","4B · L29"],["mild concussion","conmoción cerebral leve","He had a mild concussion and a broken elbow.","4B · L29"],["cast","yeso","He left the hospital with a cast on his arm.","4B · L29"],["scheduled","programado","Robert was scheduled to fly back home.","4B · L29"],["packed up","empacó","He packed up all his clothes.","4B · L29"],["bleeding","sangrado","First, they checked for bleeding.","4B · L29"],["kicked","pateó","I kicked one of the paramedics in the mouth.","4B · L29"],["blonde-haired","de cabello rubio","Linda is a blonde-haired girl.","4B · L30"],["blue-eyed","de ojos azules","Linda is a blue-eyed girl.","4B · L30"],["full-figured","de cuerpo lleno","She has always been full-figured.","4B · L30"],["childhood","infancia","During her childhood, her father was in the military.","4B · L30"],["military","ejército","Her father was in the military.","4B · L30"],["landed","llegó a parar","She finally landed in Great Lakes, Illinois.","4B · L30"],["Illinois","Illinois (estado)","Great Lakes, Illinois, is near Chicago.","4B · L30"],["well figured","de buena figura","Pam is tall, dark, and well figured.","4B · L30"],["cheerleader","porrista","She was a cheerleader in high school.","4B · L30"],["grew up","creció","Pam grew up in Milwaukee, Wisconsin.","4B · L30"],["neighborhood","vecindario, colonia","She grew up in a middle-class neighborhood.","4B · L30"],["owns","es dueño de","Her father owns a hardware store.","4B · L30"],["hardware store","ferretería","Her father owns a hardware store.","4B · L30"],["homemaker","ama de casa","Her mom is a homemaker.","4B · L30"],["old-hand","experto, veterano","Linda is an old-hand at moving.","4B · L30"],["keep friendships alive","mantener vivas las amistades","She showed Pam how to keep friendships alive.","4B · L30"],["all-expenses paid","con todos los gastos pagados","They got an all-expenses paid vacation to California.","4B · L30"],["excitedly","con emoción","At night they excitedly planned their vacation.","4B · L31"],["Anaheim","Anaheim (ciudad de Disneyland)","They went to Disneyland in Anaheim.","4B · L31"],["Hollywood","Hollywood","Then, they went to Hollywood.","4B · L31"],["Beverly Hills","Beverly Hills","Hollywood and Beverly Hills are in the L.A. area.","4B · L31"],["terminal","terminal (de autobuses)","They arrived at the terminal at 2:30 P.M.","4B · L31"],["sidewalk","banqueta","They walked out the terminal onto the sidewalk.","4B · L31"],["reserved","reservado","They had a room reserved at the hotel.","4B · L31"],["approached","se acercó a","Linda approached the man.","4B · L31"],["I got it!","¡ya entendí!","\"Turn left, walk four blocks... I got it!\"","4B · L31"],["gratefully","con gratitud","The girls gratefully followed the directions.","4B · L32"],["stand","puesto (de comida)","She stopped at a hot dog stand.","4B · L32"],["feel like","tener ganas de","Pam didn't feel like getting anything to eat.","4B · L32"],["spoil her appetite","quitarse el apetito","She didn't want to spoil her appetite.","4B · L32"],["lobby","vestíbulo","They entered the lobby.","4B · L32"],["checked in","se registraron (hotel)","They entered the lobby and checked in.","4B · L32"],["bellhop","botones","The bellhop took their bags up to their room.","4B · L32"],["concierge","conserje","Pam asked the concierge.","4B · L32"],["don't look so well","no te ves muy bien","How are you feeling? You don't look so well.","4B · L32"],["stomachache","dolor de estómago","I have a stomachache.","4B · L32"],["shocked","impactada","Pam was shocked.","4B · L32"],["ill","enferma","She was feeling ill.","4B · L32"],["munching on","comiendo, botaneando","Linda began munching on a piece of bread.","4B · L32"],["successful","exitoso","Jeff is a successful mechanic.","4B · L33"],["auto shop","taller mecánico","He owns his own auto shop.","4B · L33"],["attorney","abogado","Sam's an attorney.","4B · L33"],["degree","título universitario","He received his degree from Stanford University.","4B · L33"],["auto-injury law firm","despacho de abogados de accidentes de auto","He works at a famous auto-injury law firm.","4B · L33"],["prominent","destacado, famoso","He has become locally prominent.","4B · L33"],["events","acontecimientos","People will never forget the events of that day.","4B · L33"],["two hundred fifty thousand","250,000","250,000 people lost their homes.","4B · L33"],["statistic","estadística","Jeff looked surprised at that statistic.","4B · L33"],["burn","arder, quemarse","How long did the fire burn?","4B · L33"],["eager","ansioso","He was eager to hear everything.","4B · L33"],["wetted down","empapó, mojó","The rain wetted down the ashes.","4B · L33"],["ashes","cenizas","The rain wetted down the ashes.","4B · L33"],["décor","decoración","She was admiring the elegant décor.","4B · L33"],["caught a glimpse","alcanzó a ver","She caught a glimpse of the two men.","4B · L33"],["caught up in","absortos en","They were caught up in conversation.","4B · L34"],["hesitated","dudó","She hesitated about what to do.","4B · L34"],["soft","suave","She spoke in a soft voice.","4B · L34"],["jumped up","se levantó de un salto","He jumped up from the table.","4B · L34"],["chubby","gordita, llenita","Who? That chubby girl over there?","4B · L34"],["old times","viejos tiempos","They were talking about old times.","4B · L34"],["slip","papelito","He wrote his number on a slip of paper.","4B · L34"],["on cloud nine","en las nubes (feliz)","Pam seemed to be on cloud nine.","4B · L35"],["Twinkie","Twinkie (pastelito)","She took a bite of a Twinkie.","4B · L35"],["exasperatedly","exasperada","Pam responded exasperatedly.","4B · L35"],["complaints","quejas","Pam was tired of her friend's constant complaints.","4B · L35"],["swallowed","se tragó","She swallowed another Twinkie.","4B · L35"],["the least","lo mínimo","I think that's the least he could do.","4B · L35"],["belched","eructó","She belched loudly.","4B · L35"],["threw away","tiró a la basura","She threw away the Twinkie wrappers.","4B · L35"],["wrappers","envolturas","She threw away the Twinkie wrappers.","4B · L35"],["save it","¡ahórratelo!","\"Save it, Jeff!\" Linda said.","4B · L35"],["held up","levantó","She held up her hand.","4B · L35"],["cut off","interrumpir","She held up her hand to cut him off.","4B · L35"],["delivered","entregó, sirvió","The waiter delivered the appetizers.","4B · L36"],["appetizers","entradas","The waiter delivered the appetizers.","4B · L36"],["dove right in","se lanzó a comer","Linda dove right in.","4B · L36"],["even though","aunque","Even though she had been eating earlier, she was devouring the food.","4B · L36"],["devouring","devorando","She was devouring a lot of food.","4B · L36"],["essential","esencial","It's essential to eat the right kinds of food.","4B · L36"],["proud","orgulloso","I'm very proud of you, Linda!","4B · L36"],["settled","resueltas","With their differences settled, they enjoyed the day.","4B · L36"],["running around","paseando de aquí para allá","They enjoyed a nice day running around in San Francisco.","4B · L36"],["sightseeing","turismo","They decided to do some more sightseeing.","4B · L36"],["although","aunque","Although Sam and Jeff had offered to take them, they went shopping.","4B · L37"],["instead","en vez de eso","The girls wanted to do some shopping instead.","4B · L37"],["Krispy Kreme doughnut shop","tienda de donas Krispy Kreme","Two officers were outside a Krispy Kreme doughnut shop.","4B · L37"],["Westfield Valley Fair Mall","centro comercial Westfield Valley Fair","Which bus can take us to Westfield Valley Fair Mall?","4B · L37"],["make it","lograr llegar","If you want to make it to that mall before it closes, take a taxi.","4B · L37"],["scolded","regañó","Pam scolded Linda.","4B · L37"],["chimed in","intervino","\"Yeah,\" the taxi driver chimed in.","4B · L37"],["annoyed","molesta","Linda was annoyed by his comments.","4B · L37"],["northern tip","extremo norte","They were nearing the northern tip of the peninsula.","4B · L37"],["peninsula","península","They were near the northern tip of the peninsula.","4B · L37"],["bay","bahía","Near the bay, they saw a large metal structure.","4B · L37"],["wide","ancha","Linda noticed that she had grown so wide.","4B · L38"],["tight","apretado","Her dress was too tight.","4B · L38"],["fit","caber, quedar (ropa)","I can't even fit into my own dress!","4B · L38"],["afterwards","después","Afterwards, the girls took a bus to the park.","4B · L38"],["enthusiastically","con entusiasmo","Pam announced enthusiastically.","4B · L38"],["show up","aparecer, llegar","I'm afraid they won't show up.","4B · L38"],["overhear","escuchar sin querer","Excuse me, I couldn't help but overhear.","4B · L38"],["bouquet","ramo","Jeff offered a bouquet of roses to her.","4B · L38"],["Fisherman's Wharf","Fisherman's Wharf (muelle)","They visited Fisherman's Wharf.","4B · L39"],["Alcatraz","Alcatraz (isla prisión)","They visited Alcatraz.","4B · L39"],["unforgettable","inolvidable","You're unforgettable.","4B · L39"],["rushed","se apresuró","Jeff rushed to join them.","4B · L39"],["join","unirse","He rushed to join them.","4B · L39"],["say 'cheese' on three","digan \"whisky\" a la de tres","\"Okay, everyone, say 'cheese' on three.\"","4B · L39"],["scene","escena","It was a very emotional scene.","4B · L39"],["staring","mirando fijamente","People were staring at them.","4B · L39"],["waved","dijo adiós con la mano","The girls waved goodbye.","4B · L39"],["grabbed","agarraron","They grabbed their bags.","4B · L39"],["security check","revisión de seguridad","They walked through the security check.","4B · L39"],["concourse","sala del aeropuerto","They disappeared onto the concourse.","4B · L39"]];
+
+const VEXTRA=[
+["ride","rides","rode","ridden","riding","montar (caballo, bici)",1,"5A","Don Quixote","his horse"],
+["drive","drives","drove","driven","driving","manejar",1,"5A","My dad","to work"],
+["fall","falls","fell","fallen","falling","caer(se)",1,"5A","The knight","off the horse"],
+["decide","decides","decided","decided","deciding","decidir",0,"5A","He","to stop and camp"],
+["yell","yells","yelled","yelled","yelling","gritar",0,"5A","The man","for help"],
+["save","saves","saved","saved","saving","salvar, ahorrar",0,"5A","Superheroes","people in trouble"],
+["guide","guides","guided","guided","guiding","guiar",0,"5A","The shepherd","the sheep"],
+["wander","wanders","wandered","wandered","wandering","pasear sin rumbo",0,"5A","We","downtown"],
+["offer","offers","offered","offered","offering","ofrecer",0,"5A","Mexico City","exciting places"],
+["schedule","schedules","scheduled","scheduled","scheduling","programar",0,"5A","The auditorium","many shows"],
+["hold","holds","held","held","holding","sostener, tener capacidad",1,"5A","The auditorium","10,000 people"],
+["build","builds","built","built","building","construir",1,"5A","Engineers","the tower"],
+["become","becomes","became","become","becoming","convertirse en",1,"5A","The Zócalo","an ice rink"],
+["fly","flies","flew","flown","flying","volar",1,"Extra","The bird","over the city"],
+["choose","chooses","chose","chosen","choosing","escoger",1,"Extra","She","a red dress"],
+["draw","draws","drew","drawn","drawing","dibujar",1,"Extra","The kid","a house"],
+["sleep","sleeps","slept","slept","sleeping","dormir",1,"Extra","The baby","all night"],
+["swim","swims","swam","swum","swimming","nadar",1,"Extra","They","in the pool"],
+["sing","sings","sang","sung","singing","cantar",1,"Extra","Lynn","a song"],
+["read","reads","read","read","reading","leer",1,"Extra","I","a book"],
+["throw","throws","threw","thrown","throwing","lanzar",1,"Extra","He","the ball"],
+["hide","hides","hid","hidden","hiding","esconder(se)",1,"Extra","The cat","under the bed"],
+["lend","lends","lent","lent","lending","prestar",1,"Extra","Can you","me a pen"],
+["feed","feeds","fed","fed","feeding","alimentar",1,"Extra","She","the dog"],
+["forgive","forgives","forgave","forgiven","forgiving","perdonar",1,"Extra","Please","me"],
+["shake","shakes","shook","shaken","shaking","agitar, sacudir",1,"Extra","He","my hand"],
+["steal","steals","stole","stolen","stealing","robar",1,"Extra","The thief","a car"],
+["show","shows","showed","shown","showing","mostrar",1,"Extra","The image","a chubby man"],
+["learn","learns","learned","learned","learning","aprender",0,"Extra","I","English"],
+["travel","travels","traveled","traveled","traveling","viajar",0,"Extra","We","to Cancún"],
+["enjoy","enjoys","enjoyed","enjoyed","enjoying","disfrutar",0,"Extra","Children","after-school activities"],
+["lift","lifts","lifted","lifted","lifting","levantar",0,"Extra","He","the weights"],
+["exercise","exercises","exercised","exercised","exercising","hacer ejercicio",0,"Extra","They","at the gym"],
+["wait","waits","waited","waited","waiting","esperar",0,"Extra","She","for the bus"],
+["look","looks","looked","looked","looking","ver, parecer",0,"Extra","It","like a heavy box"],
+["suppose","supposes","supposed","supposed","supposing","suponer",0,"Extra","I","he is tired"]];
+
+function voiceScore(v){if(!/^en/i.test(v.lang))return -1;const n=v.name;let s=0;
+  if(/en[-_]US/i.test(v.lang))s+=30;else if(/en[-_](GB|AU|CA)/i.test(v.lang))s+=15;
+  if(/Natural|Online|Neural/i.test(n))s+=100;
+  if(/Premium|Enhanced|Siri/i.test(n))s+=80;
+  if(/Ava|Jenny|Aria|Emma|Michelle|Andrew|Brian|Guy|Christopher|Eric|Ana|Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Noelle/i.test(n))s+=25;
+  if(/Google/i.test(n))s+=40;
+  if(/Zira|David|Mark|Desktop|eSpeak|espeak|Fred|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Kathy|Princess|Hysterical|Deranged/i.test(n))s-=60;
+  if(v.localService===false)s+=5;return s;}
+let VOICES=[];
+function pickVoice(){if(!synth)return;VOICES=synth.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));
+  let want=null;try{want=localStorage.getItem("mune_voice");}catch(e){}
+  enVoice=(want&&VOICES.find(v=>v.name===want))||VOICES[0]||null;
+  document.querySelectorAll(".vpick").forEach(fillVoicePick);}
+function fillVoicePick(sel){if(!VOICES.length){sel.closest(".vbox")?.setAttribute("hidden","");return;}sel.closest(".vbox")?.removeAttribute("hidden");
+  sel.innerHTML=VOICES.slice(0,12).map(v=>`<option value="${esc(v.name)}" ${enVoice&&v.name===enVoice.name?"selected":""}>${esc(v.name.replace(/Microsoft |Google | Online \(Natural\)| \(Natural\)/g,"").replace(/ - English.*$/,""))}${/Natural|Online|Premium|Enhanced|Google|Siri/i.test(v.name)?" ★":""}</option>`).join("");}
+function voicePickHTML(){return`<label class="vbox"><span>🗣️ Voz</span><select class="vpick" aria-label="Elegir voz en inglés"></select><button type="button" class="btn ghost vtest">Probar</button></label>`;}
+function wireVoicePick(root){root.querySelectorAll(".vpick").forEach(sel=>{fillVoicePick(sel);sel.onchange=()=>{const v=VOICES.find(x=>x.name===sel.value);if(v){enVoice=v;try{localStorage.setItem("mune_voice",v.name);}catch(e){}speakP("Hi! I'm Mune. Let's practice English.");}};});
+  root.querySelectorAll(".vtest").forEach(b=>b.onclick=()=>speakP("Hi! I'm Mune. Let's practice English."));}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;setTimeout(pickVoice,800);}
+
+/* =====================================================================
+   VERBOS — repaso espaciado, familias de sonido, pronunciación y -ED
+   ===================================================================== */
+const VB_ALL=(()=>{const m=new Map();[...VVERBS,...VEXTRA].forEach(v=>{if(!m.has(v[0]))m.set(v[0],v);});
+  return[...m.values()].map(([b,s,p,pp,ing,es,irr,lv,subj,obj])=>({b,s,p,pp,ing,es,irr:!!irr,lv,subj:subj||"",obj:obj||""})).sort((a,c)=>a.b.localeCompare(c.b));})();
+const VBY=b=>VB_ALL.find(v=>v.b===b);
+const VB_PRON={was:"uos",were:"uer",been:"bin",came:"keim",drank:"drenk",drunk:"drank",ate:"eit",eaten:"ítn",forgot:"fergát",forgotten:"fergátn",got:"gat",gotten:"gátn",went:"uent",gone:"gon",made:"meid",ran:"ren",said:"sed",saw:"so",seen:"sin",began:"bigén",begun:"bigán",bitten:"bítn",broke:"brouk",broken:"bróukn",brought:"brot",bought:"bot",caught:"cot",done:"dan",fought:"fot",found:"faund",gave:"geiv",given:"guívn",grew:"gru",grown:"groun",heard:"jerd",knew:"niu",known:"noun",paid:"peid",sold:"sould",shone:"shoun",sat:"set",spoke:"spouk",spoken:"spóukn",stood:"stud",took:"tuk",taken:"téikn",taught:"tot",told:"tould",thought:"zot",understood:"anderstúd",wore:"uor",worn:"uorn",won:"uan",wrote:"rout",written:"rítn",rode:"roud",ridden:"rídn",drove:"drouv",driven:"drívn",fell:"fel",fallen:"fólen",held:"jeld",built:"bilt",became:"bikéim",flew:"flu",flown:"floun",chose:"chous",chosen:"chóusn",drew:"dru",drawn:"dron",slept:"slept",swam:"suem",swum:"suam",sang:"seng",sung:"sang",threw:"zru",thrown:"zroun",hid:"jid",hidden:"jídn",fed:"fed",forgave:"fergéiv",forgiven:"fergívn",shook:"shuk",shaken:"shéikn",stole:"stoul",stolen:"stóulen",shown:"shoun",had:"jad",hurt:"jert",laid:"leid",left:"left",kept:"kept",felt:"felt",met:"met",lost:"lost",sent:"sent",spent:"spent",lent:"lent",ate_:""};
+const pronOf=w=>VB_PRON[w.split(" / ")[0]]||"";
+/* -ED: 3 sonidos */
+const edSound=b=>{const w=b.split(" ")[0];if(/(t|d|te|de)$/.test(w))return"id";if(/(p|k|f|ss|sh|ch|x|ce|pe|ke|ck|gh)$/.test(w))return"t";return"d";};
+const ED_INFO={t:["/t/","suena como T","Después de sonidos sin voz: p, k, f, s, sh, ch, x.","worked → \"workt\" · washed → \"washt\""],
+  d:["/d/","suena como D suave","Después de vocales y sonidos con voz: l, n, r, v, b, g, z, y.","played → \"pleid\" · lived → \"livd\""],
+  id:["/ɪd/","se agrega una sílaba: \"id\"","Solo si el verbo termina en T o D.","visited → \"vi-si-tid\" · decided → \"di-sai-did\""]};
+const VB_REG=()=>VB_ALL.filter(v=>!v.irr);
+/* Familias de sonido: aprender en grupos que suenan igual */
+const VB_FAM=[
+ {k:"same",t:"No cambian",p:"cut · cut · cut",d:"Las tres formas son iguales. ¡Las más fáciles!",v:["cut","put","hit","hurt"]},
+ {k:"iau",t:"i → a → u",p:"drink · drank · drunk",d:"Cambia solo la vocal: i en presente, a en pasado, u en participio.",v:["begin","drink","swim","sing"]},
+ {k:"ought",t:"-ought / -aught",p:"buy · bought · bought",d:"Pasado y participio terminan en \"ot\": bot, brot, zot, fot, cot, tot.",v:["bring","buy","think","fight","catch","teach"]},
+ {k:"ew",t:"-ew → -own",p:"grow · grew · grown",d:"Pasado con \"-ew\" (u) y participio con \"-own\" (oun).",v:["grow","throw","fly","know","draw"]},
+ {k:"ept",t:"Vocal corta + T / D",p:"keep · kept · kept",d:"La vocal larga se hace corta y se pega una T o D.",v:["keep","sleep","feel","meet","leave","lend","spend","send","feed"]},
+ {k:"oen",t:"o → -en",p:"speak · spoke · spoken",d:"Pasado con \"o\", participio igual + \"-en\".",v:["break","speak","steal","choose","forget"]},
+ {k:"ioen",t:"i → o → i + en",p:"write · wrote · written",d:"Pasado con \"o\" y participio vuelve a la \"i\" + \"-en\".",v:["drive","ride","write","bite","hide"]},
+ {k:"ook",t:"-ook → -aken",p:"take · took · taken",d:"Pasado \"tuk\", participio \"-aken\".",v:["take","shake"]},
+ {k:"ame",t:"Regresan al inicio",p:"come · came · come",d:"El participio es igual al presente.",v:["come","become","run"]},
+ {k:"pp",t:"Pasado = participio",p:"find · found · found",d:"Aprendes una forma y ya tienes dos.",v:["find","have","hold","make","pay","say","sell","tell","sit","stand","understand","win","lose","build","hear","lay","shine"]},
+ {k:"wild",t:"Los rebeldes",p:"go · went · gone",d:"No siguen patrón: se aprenden de memoria y repitiéndolos en voz alta.",v:["be","go","do","eat","see","give","fall","forgive","wear","get","read","show"]}].map(g=>({...g,v:g.v.filter(b=>VBY(b))})).filter(g=>g.v.length);
+/* ---------- micrófono: dictado de Claude o reconocimiento del navegador ---------- */
+const MIC={hook:null,rec:null};
+const micOK=()=>!!(DIC||window.SpeechRecognition||window.webkitSpeechRecognition);
+function micListen(onText){return new Promise(res=>{let acc="",done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tmax);clearTimeout(tq);MIC.hook=null;res(acc.trim());};
+  let tq=null;const quiet=()=>{clearTimeout(tq);tq=setTimeout(()=>micStop(),1600);};const tmax=setTimeout(()=>micStop(),8000);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(DIC){MIC.hook=(k,p)=>{if(k==="partial"){onText((acc+" "+(p.text||"")).trim());quiet();}else if(k==="final"){acc+=" "+(p.text||"");onText(acc.trim());quiet();}else if(k==="state"&&p.state!=="listening"&&p.was==="listening")fin();};
+    MIC.stop=()=>{try{DIC.stop().catch(()=>{});}catch(e){}setTimeout(fin,600);};try{DIC.start().catch(()=>fin());}catch(e){fin();}return;}
+  if(SR){const r=new SR();MIC.rec=r;r.lang="en-US";r.interimResults=true;r.maxAlternatives=1;
+    r.onresult=e=>{let f="",t="";for(const x of e.results){if(x.isFinal)f+=x[0].transcript+" ";else t+=x[0].transcript;}acc=f;onText((f+t).trim());quiet();};
+    r.onerror=()=>fin();r.onend=()=>fin();MIC.stop=()=>{try{r.stop();}catch(e){fin();}};try{r.start();}catch(e){fin();}return;}
+  fin();});}
+function micStop(){if(MIC.stop)MIC.stop();}
+const lev=(a,b)=>{const m=a.length,n=b.length;if(!m||!n)return m||n;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];};
+const wnorm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean);
+function micScore(target,heard){const T=wnorm(target),H=wnorm(heard);const used=new Set();
+  const marks=T.map(w=>{const j=H.findIndex((h,k)=>!used.has(k)&&(h===w||(w.length>3&&lev(h,w)<=1)));if(j>=0){used.add(j);return[w,1];}return[w,0];});
+  return{pct:Math.round(marks.filter(m=>m[1]).length/Math.max(1,T.length)*100),marks};}
+/* ---------- estado ---------- */
+const VBI=[0,1,2,4,7,15,30];
+function vbS(){if(!S.vb)S.vb={};return S.vb;}
+const dayN=()=>Math.floor(Date.now()/864e5);
+function vbDue(){const st=vbS(),d=dayN();return VB_ALL.filter(v=>{const r=st[v.b];return r&&r.due<=d;});}
+const VB_ORDER=["be","go","have","do","get","make","say","see","come","take","give","eat","drink","buy","bring","think","know","tell","find","leave","feel","keep","meet","write","speak","read","run","sleep","sit","stand","begin","break","forget","lose","win","pay","sell","send","spend","teach","catch","fight","understand","wear","ride","drive","fall","fly","swim","sing","grow","throw","build","become","hold","choose","draw","hear","hit","put","cut","hurt","steal","hide","bite","shake","forgive","feed","lend","show","lay","shine"];
+function vbNew(n){const st=vbS();const u=VB_ALL.filter(v=>!st[v.b]);const rk=v=>{const i=VB_ORDER.indexOf(v.b);return i<0?999:i;};return u.sort((a,b)=>rk(a)-rk(b)).slice(0,n);}
+function vbRate(b,g){const st=vbS(),r=st[b]||{box:0,due:0,n:0};r.n++;if(g===0)r.box=0;else r.box=Math.min(VBI.length-1,r.box+(g===2?2:1));r.due=dayN()+(g===0?0:VBI[r.box]);st[b]=r;save();}
+const vbMastered=()=>Object.values(vbS()).filter(r=>r.box>=4).length;
+const forms3=v=>`${v.b} · ${v.p} · ${v.pp}`;
+const sayForms=v=>`${v.b}. ${v.p.replace(" / "," or ")}. ${v.pp}.`;
+const exSent=(v,f)=>{const sj=v.subj||"She";const o=v.obj?" "+v.obj:"";const pl=/^(I|We|They|You)$/i.test(sj);
+  const sl=/^(He|She|We|They|You|It)$/.test(sj)?sj.toLowerCase():sj;
+  return f==="p"?`Yesterday, ${sl} ${v.b==="be"?(pl?"were":"was"):v.p}${o}.`:f==="pp"?`${sj} ${pl?"have":"has"} ${v.pp}${o}.`:f==="ing"?`${sj} ${/^I$/.test(sj)?"am":pl?"are":"is"} ${v.ing}${o} now.`:`${sj} ${pl||/^I$/.test(sj)?v.b:v.s}${o} every day.`;};
+/* ---------- vista principal ---------- */
+const VBV={mode:null};
+function viewVerbos(){stopMedia();QZ.ctx=null;
+  const due=vbDue().length,nw=vbNew(999).length,mast=vbMastered(),tot=VB_ALL.length,irr=VB_ALL.filter(v=>v.irr).length;
+  app.innerHTML=`<section class="view vbview">
+   <div class="acthead" style="--c:var(--l6);--ac:var(--l6)"><div class="ai">🗣️</div><div style="min-width:0"><div class="eyebrow">4A · 4B · 5A · extra</div><h2>Verbos con Mune</h2><p>${tot} verbos (${irr} irregulares). Apréndelos en voz alta, por familias de sonido y con repaso espaciado.</p></div></div>
+   <div class="hello">${MUNE("idle")}<div class="bubble">${due?`Hi, David! Hoy te tocan <b>${due}</b> verbos de repaso.`:mast?`Hi, David! Llevas <b>${mast}</b> verbos dominados. ¡Sigue así!`:"Hi, David! Empecemos con los verbos más usados."}</div></div>
+   ${voicePickHTML()}
+   <div class="vbstats"><div><b>${mast}</b><span>dominados</span></div><div><b>${due}</b><span>para repasar hoy</span></div><div><b>${nw}</b><span>sin empezar</span></div></div>
+   <div class="vbmeter"><i style="width:${Math.round(mast/tot*100)}%"></i></div>
+   <div class="modes">
+    <button class="mode" data-vb="srs" style="--c:var(--l6);--ic:'🔁'"><h3>Repaso del día</h3><p>${due?due+" verbos te tocan hoy":"Empieza con 8 verbos nuevos"}. Dices las 3 formas en voz alta, revisas y calificas qué tan fácil fue.</p></button>
+    <button class="mode" data-vb="fam" style="--c:var(--l5);--ic:'🎵'"><h3>Familias de sonido</h3><p>drink-drank-drunk, buy-bought-bought… Los irregulares se aprenden mejor en grupos que suenan igual.</p></button>
+    <button class="mode" data-vb="say" style="--c:var(--l7);--ic:'🎤'"><h3>Pronuncia (shadowing)</h3><p>Escuchas, repites igualito y Mune te marca palabra por palabra.${micOK()?"":" (Aquí no hay micrófono: te calificas tú.)"}</p></button>
+    <button class="mode" data-vb="ed" style="--c:var(--l4);--ic:'🔊'"><h3>-ED: los 3 sonidos</h3><p>worked /t/, played /d/, visited /ɪd/. Escucha y clasifica.</p></button>
+    <button class="mode" data-vb="ctx" style="--c:var(--l10);--ic:'🧩'"><h3>En contexto</h3><p>Yesterday, every day, has… now: elige la forma correcta en una oración.</p></button>
+    <button class="mode" data-vb="quiz" style="--c:var(--accent);--ic:'⚡'"><h3>Quiz de formas (15)</h3><p>Pasado, participio y -ing escritos y de opción.</p></button>
+    <button class="mode" data-vb="tab" style="--c:var(--l11);--ic:'📋'"><h3>Tabla de verbos</h3><p>Todos con audio de cada forma, cómo se pronuncian y ejemplos.</p></button></div>
+   <div class="tipgrid">
+    <div class="tipc"><h4>Siempre en voz alta</h4><p>Decir <b>go · went · gone</b> en voz alta se te queda mucho más que solo leerlo.</p></div>
+    <div class="tipc"><h4>Poquito diario</h4><p>Mejor 10 minutos diario que una hora el domingo. El repaso te pregunta cada verbo justo antes de que se te olvide.</p></div>
+    <div class="tipc"><h4>Con frase</h4><p>Apréndete el verbo dentro de una frase corta: <i>She <b>bought</b> a new phone.</i></p></div></div></section>`;
+  wireVoicePick(app);
+  app.querySelectorAll("[data-vb]").forEach(b=>b.onclick=()=>{const m=b.dataset.vb;scrollTo(0,0);go({srs:"repaso",fam:"familias",say:"habla",ed:"ed",ctx:"contexto",quiz:"quiz",tab:"tabla"}[m]);});}
+const vbBack=(lbl="← Verbos")=>`<div class="actbar"><button class="btn ghost" id="vbBack">${lbl}</button></div>`;
+function wireBack(fn){const b=$("#vbBack");if(b)b.onclick=()=>{micStop();hush();(fn||(()=>go("inicio")))();};}
+/* ---------- tarjeta para hablar (SRS y shadowing) ---------- */
+function micBlock(id){return micOK()?`<div class="vbmic"><button class="vbmicbtn" id="${id}" type="button" aria-label="Hablar">${MIC_I}</button><div class="vbheard" id="${id}H">Toca el micrófono y dilo en voz alta</div></div>`:"";}
+function wireMic(id,target,onScore){const b=$("#"+id);if(!b)return;b.onclick=()=>{if(b.classList.contains("on")){micStop();return;}hush();b.classList.add("on");const H=$("#"+id+"H");H.textContent="Te escucho…";
+  micListen(t=>{H.textContent=t||"…";}).then(t=>{b.classList.remove("on");if(!t){H.textContent="No te escuché. Toca otra vez y habla más cerca.";return;}const sc=micScore(target,t);
+    H.innerHTML=`<div class="vbmarks">${sc.marks.map(([w,ok])=>`<span class="${ok?"ok":"no"}">${esc(w)}</span>`).join(" ")}</div><small>Escuché: “${esc(t)}” · ${sc.pct}%</small>`;if(onScore)onScore(sc.pct);});};}
+/* SRS */
+const SRS={list:[],i:0,show:false,got:0};
+function vbSRS(){let due=shuffle(vbDue());if(due.length<6)due=due.concat(vbNew(8-due.length+ (due.length?0:0)));SRS.list=due.slice(0,15);SRS.i=0;SRS.got=0;srsDraw();}
+function srsDraw(){const v=SRS.list[SRS.i];
+  if(!v){app.innerHTML=`<section class="view">${vbBack()}<div class="panel vbdone"><div class="big">✓</div><h2>¡Repaso listo!</h2><p class="muted">Llevas ${vbMastered()} verbos dominados. Vuelve mañana: Mune te va a preguntar justo los que se te pueden olvidar.</p><button class="btn primary" id="srsMore">8 verbos nuevos más</button></div></section>`;wireBack();confetti();
+    $("#srsMore").onclick=()=>{SRS.list=vbNew(8);SRS.i=0;srsDraw();};return;}
+  const st=vbS()[v.b];
+  app.innerHTML=`<section class="view">${vbBack()}<div class="segbar">${SRS.list.map((_,k)=>`<i class="${k<SRS.i?"ok":k===SRS.i?"cur":""}"></i>`).join("")}</div>
+   <div class="vbcard ${v.irr?"irr":"reg"}"><div class="row" style="justify-content:space-between"><span class="vbtag">${v.irr?"Irregular":"Regular"} · ${esc(v.lv)}</span><span class="muted">${st?"Caja "+st.box:"Nuevo"}</span></div>
+    <div class="vbbase">${esc(v.b)}</div><div class="tr vbes">${esc(v.es)}</div>
+    <p class="vbask">Di en voz alta: <b>presente · pasado · participio</b></p>
+    ${micBlock("srsMic")}
+    <div id="srsAns" ${SRS.show?"":"hidden"}>${formsHTML(v)}<p class="vbex">${esc(exSent(v,"p"))} ${sayBtn(exSent(v,"p"))}</p></div>
+    <div class="row" id="srsBtns">${SRS.show?`<button class="btn bad" data-g="0">Otra vez</button><button class="btn" data-g="1">Bien</button><button class="btn good" data-g="2">Fácil</button>`:`<button class="btn primary" id="srsShow" style="flex:1">Ver respuesta</button>`}</div></div></section>`;
+  wireBack();wireMic("srsMic",`${v.b} ${v.p.split(" / ")[0]} ${v.pp}`,pct=>{if(!SRS.show){SRS.show=true;srsDraw();setTimeout(()=>{const H=$("#srsMicH");if(H)H.dataset.pct=pct;},0);}});
+  const sh=$("#srsShow");if(sh)sh.onclick=()=>{SRS.show=true;srsDraw();speakP(sayForms(v),.85);};
+  if(SRS.show&&!$("#srsShow")){wireForms();}
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;vbRate(v.b,g);if(g)SRS.got++;else SRS.list.push(v);addXP(g?8:2);studied();SRS.i++;SRS.show=false;srsDraw();});}
+function formsHTML(v){const F=[["Presente",v.b],["Pasado",v.p],["Participio",v.pp],["-ing",v.ing]];
+  return`<div class="vbforms">${F.map(([l,w])=>{const pr=pronOf(w)||(l==="Pasado"&&!v.irr?{t:"/t/",d:"/d/",id:"/ɪd/"}[edSound(v.b)]:"");return`<button class="vbf" data-say="${esc(w.replace(" / ",", "))}"><small>${l}</small><b>${esc(w)}</b>${pr?`<em>${esc(pr)}</em>`:""}</button>`;}).join("")}</div>`;}
+function wireForms(){}
+/* Familias */
+function vbFams(){app.innerHTML=`<section class="view">${vbBack()}<div class="acthead" style="--c:var(--l5);--ac:var(--l5)"><div class="ai">🎵</div><div><div class="eyebrow">Aprende por sonido</div><h2>Familias de verbos</h2><p>Escucha la familia como canción, repítela y luego haz el mini quiz.</p></div></div>
+   <div class="vbfams">${VB_FAM.map((g,i)=>`<button class="vbfam" data-f="${i}"><b>${esc(g.t)}</b><span>${esc(g.p)}</span><small>${g.v.length} verbos</small></button>`).join("")}</div></section>`;wireBack();
+  app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>vbFam(+b.dataset.f));}
+const FAMT={tok:0};
+function vbFam(i){const g=VB_FAM[i];scrollTo(0,0);
+  app.innerHTML=`<section class="view">${vbBack("← Familias")}<div class="acthead" style="--c:var(--l5);--ac:var(--l5)"><div class="ai">🎵</div><div><div class="eyebrow">Familia · ${esc(g.p)}</div><h2>${esc(g.t)}</h2><p>${esc(g.d)}</p></div></div>
+   <div class="rtools"><button class="btn primary" id="famPlay">▶ Escuchar la familia</button><button class="btn" id="famQ">Mini quiz</button></div>
+   <div class="vbrows">${g.v.map(b=>{const v=VBY(b);return`<div class="vbrow" data-b="${b}"><div class="vb3">${[v.b,v.p,v.pp].map(w=>`<button class="vbw" data-say="${esc(w.replace(" / ",", "))}">${esc(w)}${pronOf(w)?`<em>${esc(pronOf(w))}</em>`:""}</button>`).join('<span class="dot">·</span>')}</div><span class="tr">${esc(v.es)}</span></div>`;}).join("")}</div></section>`;
+  wireBack(vbFams);
+  $("#famPlay").onclick=async()=>{const t=++FAMT.tok;for(const b of g.v){if(t!==FAMT.tok)break;const r=app.querySelector(`.vbrow[data-b="${b}"]`);app.querySelectorAll(".vbrow").forEach(x=>x.classList.toggle("on",x===r));r&&r.scrollIntoView({block:"center",behavior:"smooth"});await speakP(sayForms(VBY(b)),.8);await sleep(350);}app.querySelectorAll(".vbrow").forEach(x=>x.classList.remove("on"));};
+  $("#famQ").onclick=()=>{FAMT.tok++;hush();vbQuiz("forms",g.v.map(VBY),()=>vbFam(i));};}
+/* Shadowing */
+const SHD={list:[],i:0,res:[],slow:false};
+function vbShadow(){SHD.list=pick(VB_ALL.filter(v=>v.irr),10);SHD.i=0;SHD.res=[];shdDraw();}
+function shdDraw(){const v=SHD.list[SHD.i];
+  if(!v){const avg=SHD.res.length?Math.round(SHD.res.reduce((a,b)=>a+b,0)/SHD.res.length):0;app.innerHTML=`<section class="view">${vbBack()}<div class="panel vbdone"><div class="big">${micOK()?avg+"%":"✓"}</div><h2>${avg>=80?"¡Pronunciación de crack!":"¡Buen trabajo!"}</h2><p class="muted">Repítelo mañana: el shadowing funciona con práctica diaria.</p><button class="btn primary" id="shAgain">Otra ronda</button></div></section>`;wireBack();$("#shAgain").onclick=vbShadow;if(avg>=80)confetti();return;}
+  const line=`${v.b}, ${v.p.replace(" / ",", ")}, ${v.pp}. ${exSent(v,"p")}`;const target=`${v.b} ${v.p.split(" / ")[0]} ${v.pp} ${exSent(v,"p")}`;
+  app.innerHTML=`<section class="view">${vbBack()}<div class="segbar">${SHD.list.map((_,k)=>`<i class="${k<SHD.i?"ok":k===SHD.i?"cur":""}"></i>`).join("")}</div>
+   <div class="vbcard"><span class="vbtag">Shadowing · ${SHD.i+1}/${SHD.list.length}</span>
+    <ol class="vbsteps"><li>Escucha</li><li>Repite igualito, mismo ritmo</li><li>Compara</li></ol>
+    ${formsHTML(v)}<p class="vbex big2">${esc(exSent(v,"p"))}</p>
+    <div class="row"><button class="btn primary" id="shPlay" style="flex:1">▶ Escuchar</button><button class="btn" id="shSlow" aria-pressed="${SHD.slow}">🐢 Lento</button></div>
+    ${micBlock("shMic")||`<p class="muted">Dilo en voz alta 3 veces, luego toca Siguiente.</p>`}
+    <button class="btn good" id="shNext" style="width:100%">Siguiente →</button></div></section>`;
+  wireBack();$("#shPlay").onclick=()=>speakP(line,SHD.slow?.7:.9);$("#shSlow").onclick=e=>{SHD.slow=!SHD.slow;e.currentTarget.setAttribute("aria-pressed",SHD.slow);};
+  let last=null;wireMic("shMic",target,p=>{last=p;if(p>=80){sfx.ok();cheer(true,"¡Suena muy bien!");}else if(p<50)sfx.no();});
+  setTimeout(()=>speakP(line,SHD.slow?.7:.9),350);
+  $("#shNext").onclick=()=>{if(last!=null)SHD.res.push(last);addXP(5);studied();save();SHD.i++;shdDraw();};}
+/* -ED */
+function vbEd(){const regs=VB_REG();
+  app.innerHTML=`<section class="view">${vbBack()}<div class="acthead" style="--c:var(--l4);--ac:var(--l4)"><div class="ai">🔊</div><div><div class="eyebrow">Pasado regular</div><h2>-ED tiene 3 sonidos</h2><p>Se escribe igual, pero no siempre suena igual. Toca cada ejemplo para oírlo.</p></div></div>
+   <div class="vbed">${["t","d","id"].map(k=>{const[s,h,r,ex]=ED_INFO[k];const ws=regs.filter(v=>edSound(v.b)===k).slice(0,8);return`<div class="vbedc ed-${k}"><div class="vbeds">${s}</div><b>${h}</b><p>${r}</p><p class="muted">${esc(ex)}</p><div class="wchips">${ws.map(v=>`<button class="wchip" data-say="${esc(v.p)}">${esc(v.p)}</button>`).join("")}</div></div>`;}).join("")}</div>
+   <div class="tipc"><h4>Truco</h4><p>Pon la mano en la garganta: si vibra al decir el final del verbo (play, live) → <b>/d/</b>. Si no vibra (work, wash) → <b>/t/</b>. Si termina en T o D → <b>/ɪd/</b>, una sílaba más.</p></div>
+   <button class="btn primary" id="edGo" style="width:100%;min-height:54px">Practicar: escucha y clasifica (12)</button></section>`;
+  wireBack();$("#edGo").onclick=()=>{const L=pick(regs,12).map(v=>{const k=edSound(v.b),o=["t","d","id"];return{type:"opt",key:"ed|"+v.b,c:"var(--l4)",kind:"-ED · ¿Cómo suena?",art:"🔊",text:`<b>${esc(v.p)}</b>`,say:v.p,auto:true,opts:o.map(x=>ED_INFO[x][0]+"  "+ED_INFO[x][1]),ans:o.indexOf(k),show:v.p,after:v.p,why:`<b>${esc(v.p)}</b> → ${ED_INFO[k][0]}: ${esc(ED_INFO[k][2])}`};});vbRun(L,"ed",vbEd);};}
+/* Quiz */
+function vbFormQ(v){const kind=pickOne(v.irr?["p","pp","p","pp","ing"]:["p","ing","pp"]);const lab={p:"pasado",pp:"participio",ing:"-ing"}[kind];const ans=v[kind].split(" / ");
+  if(Math.random()<.5||kind==="ing"){return{type:"input",key:"vbf|"+v.b+"|"+kind,c:"var(--l6)",kind:`Verbos · ${lab}`,text:`${esc(v.b)} → <span class="gap"></span>`,sub:`Escribe el <b>${lab}</b>. <span class="tr">${esc(v.es)}</span>`,say:v.b,auto:true,ans:v.b==="be"&&kind==="p"?["was","were","was / were","was/were"]:ans,show:v[kind],after:sayForms(v),why:`${esc(forms3(v))} · ${esc(v.ing)}`};}
+  const pool=shuffle(VB_ALL.filter(x=>x.b!==v.b)).slice(0,2).map(x=>x[kind]);const wrong=[v.b+(v.b.endsWith("e")?"d":"ed"),v[kind==="p"?"pp":"p"],...pool].filter((x,k,a)=>x!==v[kind]&&a.indexOf(x)===k).slice(0,3);
+  const opts=shuffle([v[kind],...wrong]);return{type:"opt",key:"vbo|"+v.b+"|"+kind,c:"var(--l6)",kind:`Verbos · ${lab}`,text:`${esc(v.b)} → <span class="gap"></span>`,sub:`¿Cuál es el <b>${lab}</b>?`,say:v.b,auto:true,fill:v[kind],opts,ans:opts.indexOf(v[kind]),show:v[kind],after:sayForms(v),why:`${esc(forms3(v))}`};}
+function vbCtxQ(v){const f=pickOne(["p","pp","ing","s"]);const sent=exSent(v,f);const w=f==="s"?((/^(I|We|They|You)$/i.test(v.subj||"She"))?v.b:v.s):f==="p"&&v.b==="be"?sent.split(" ")[2]:v[f];
+  const gap=esc(sent).replace(new RegExp("\\b"+reEsc(esc(w))+"\\b"),'<span class="gap"></span>');const cand=[v.b,v.s,v.p.split(" / ")[0],v.pp,v.ing].filter((x,k,a)=>a.indexOf(x)===k&&x!==w);const opts=shuffle([w,...pick(cand,3)]);
+  return{type:"opt",key:"vbc|"+v.b+"|"+f,c:"var(--l10)",kind:"Verbos en contexto",text:gap,sub:`Verbo: <b>${esc(v.b)}</b>. Fíjate en la pista: ${{p:"<b>Yesterday</b> → pasado",pp:"<b>has / have</b> → participio",ing:"<b>is / are … now</b> → -ing",s:"<b>every day</b> → presente"}[f]}`,say:sent.replace(w,"blank"),fill:w,opts,ans:opts.indexOf(w),show:w,after:sent,why:`<b>${esc(sent)}</b>`};}
+function vbRun(list,tag,back){app.innerHTML=`<section class="view"><div id="qz"></div></section>`;scrollTo(0,0);qzStart("vb",list,{title:"Verbos",onDone:pct=>{const pr=S.acts["vb:"+tag]||{};S.acts["vb:"+tag]={done:1,best:Math.max(pr.best||0,pct)};addXP(15);studied();save();},again:()=>{const b=back;b&&b();},exit:()=>{QZ.ctx=null;(back||viewVerbos)();}});}
+function vbQuiz(mode,pool,back){const P=pool||VB_ALL;const n=pool?Math.min(10,pool.length*2):15;const L=[];const base=pool?P:pick(P.filter(v=>v.irr),11).concat(pick(P.filter(v=>!v.irr),4));
+  for(let k=0;k<n;k++){const v=base[k%base.length];L.push(mode==="ctx"?vbCtxQ(v):vbFormQ(v));}vbRun(shuffle(L),mode,back||viewVerbos);}
+/* Tabla */
+const VBT={q:"",f:"all"};
+function vbTable(){app.innerHTML=`<section class="view">${vbBack()}<div class="acthead" style="--c:var(--l11);--ac:var(--l11)"><div class="ai">📋</div><div><div class="eyebrow">${VB_ALL.length} verbos</div><h2>Tabla de verbos</h2><p>Toca un verbo para oír cada forma, ver cómo se pronuncia y sus ejemplos.</p></div></div>
+   <div class="row"><input class="search" id="vbq" placeholder="Busca: buy, went, comer…" value="${esc(VBT.q)}"></div>
+   <div class="chips">${[["all","Todos"],["irr","Irregulares"],["reg","Regulares"],["4A","4A"],["4B","4B"],["5A","5A"],["Extra","Extra"]].map(([k,t])=>`<button class="chip" data-tf="${k}" aria-pressed="${VBT.f===k}">${t}</button>`).join("")}</div>
+   <div class="vgrid" id="vbg"></div></section>`;wireBack();
+  const draw=()=>{const q=VBT.q.trim().toLowerCase();const L=VB_ALL.filter(v=>(VBT.f==="all"||(VBT.f==="irr"?v.irr:VBT.f==="reg"?!v.irr:v.lv.includes(VBT.f)))&&(!q||[v.b,v.p,v.pp,v.ing,v.es].some(x=>x.toLowerCase().includes(q))));
+    $("#vbg").innerHTML=L.map(v=>`<button class="vtile" data-vt="${v.b}"><b>${esc(v.b)}</b><span class="arrow">${esc(v.p)} · ${esc(v.pp)}</span>${vbS()[v.b]&&vbS()[v.b].box>=4?'<span class="known-badge">✓ dominado</span>':""}</button>`).join("")||`<p class="muted">No encontré ese verbo.</p>`;
+    $("#vbg").querySelectorAll("[data-vt]").forEach(b=>b.onclick=()=>vbSheet(VBY(b.dataset.vt)));};
+  $("#vbq").oninput=e=>{VBT.q=e.target.value;draw();};app.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{VBT.f=b.dataset.tf;app.querySelectorAll("[data-tf]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw();});draw();}
+function vbSheet(v){const bg=document.createElement("div");bg.className="sheet-bg";
+  bg.innerHTML=`<div class="vbsheet" role="dialog" aria-label="${esc(v.b)}"><div class="row" style="justify-content:space-between"><span class="vbtag">${v.irr?"Irregular":"Regular"} · ${esc(v.lv)}</span><button class="btn ghost" id="shX">✕</button></div>
+   <div class="vbbase">${esc(v.b)}</div><div class="tr vbes">${esc(v.es)}</div>${formsHTML(v)}
+   <div class="vbexs">${["s","p","pp","ing"].map(f=>`<p class="vbex">${esc(exSent(v,f))} ${sayBtn(exSent(v,f))}</p>`).join("")}</div>
+   ${micBlock("tbMic")}<button class="btn primary" id="shAll" style="width:100%">▶ Escuchar las 3 formas</button></div>`;
+  document.body.appendChild(bg);const close=()=>{micStop();bg.remove();};bg.onclick=e=>{if(e.target===bg)close();};$("#shX").onclick=close;$("#shAll").onclick=()=>speakP(sayForms(v),.85);wireMic("tbMic",`${v.b} ${v.p.split(" / ")[0]} ${v.pp}`);}
+
+/* Español escondido: se ve al tocar "Ver en español" o con el botón Traducción de cada pantalla */
+document.addEventListener("click",e=>{const t=e.target.closest(".tr");if(t){e.preventDefault();e.stopPropagation();t.classList.toggle("shown");return;}
+  const b=e.target.closest(".trtog");if(b){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);(app||document).querySelectorAll(".tr").forEach(x=>x.classList.toggle("shown",on));}},true);
+function addTrToggle(){const v=app&&app.querySelector(".view");if(!v||v.querySelector(".trtog")||!v.querySelector(".tr"))return;let h=v.querySelector(".vbox")||v.querySelector(".acthead")||v.querySelector("h2");if(!h)return;while(h.parentElement&&h.parentElement!==v)h=h.parentElement;
+  h.insertAdjacentHTML("afterend",`<div><button class="btn trtog" aria-pressed="false" type="button">🇪🇸 Traducción</button></div>`);}
+new MutationObserver(()=>addTrToggle()).observe(document.getElementById("app"),{childList:true,subtree:false});
+
+
+const ROUTES={inicio:viewVerbos,repaso:vbSRS,familias:vbFams,habla:vbShadow,ed:vbEd,contexto:()=>vbQuiz("ctx"),quiz:()=>vbQuiz("forms"),tabla:vbTable};
+const NAVOF={inicio:"inicio",repaso:"repaso",familias:"familias",habla:"habla",tabla:"tabla",ed:"inicio",contexto:"inicio",quiz:"inicio"};
+function route(){stopMedia();QZ.ctx=null;const h=location.hash.slice(1);const v=ROUTES[h]?h:"inicio";document.querySelectorAll("[data-go]").forEach(b=>{if(b.dataset.go===NAVOF[v])b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});ROUTES[v]();scrollTo(0,0);}
+function go(v){if(location.hash==="#"+v)route();else location.hash=v;}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+window.addEventListener("hashchange",route);
+renderStats();route();
+
+</script>
+
+</html>
