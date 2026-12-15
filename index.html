@@ -1600,7 +1600,27 @@ function wireVoicePick(root){root.querySelectorAll(".vpick").forEach(sel=>{fillV
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice;setTimeout(pickVoice,800);}
 
 (async()=>{try{if(window.claude&&claude.use){tts=await claude.use("tts");}}catch(e){}})();
-function speakP(text,rate=.9){text=String(text).replace(/_{2,}/g,"blank");
+/* ===== Voz neuronal pregrabada: suena igual de bien en el celular ===== */
+const AUD={h:null,packs:null,cache:{},el:null,unlocked:false,base:"audio/"};
+const akey=t=>String(t).toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+function afnv(t){const s=akey(t);let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,"0");}
+(async()=>{try{const r=await fetch(AUD.base+"index.json",{cache:"no-cache"});if(!r.ok)return;const j=await r.json();
+  if(Array.isArray(j.h))AUD.h=new Set(j.h);else{AUD.packs=j.h;AUD.h=new Set(Object.keys(j.h));}}catch(e){}})();
+function audEl(){if(!AUD.el){AUD.el=new Audio();AUD.el.preload="auto";try{AUD.el.preservesPitch=true;AUD.el.webkitPreservesPitch=true;}catch(e){}}return AUD.el;}
+const SILENT="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";
+addEventListener("pointerdown",()=>{if(AUD.unlocked)return;AUD.unlocked=true;const a=audEl();try{a.src=SILENT;a.play().then(()=>a.pause()).catch(()=>{});}catch(e){}},{capture:true,once:false,passive:true});
+AUD.urls={};
+async function audSrc(h){if(!AUD.packs)return AUD.base+h+".mp3";if(AUD.urls[h])return AUD.urls[h];const n=AUD.packs[h];if(!AUD.cache[n])AUD.cache[n]=fetch(AUD.base+"pack"+n+".json").then(r=>r.json());const p=await AUD.cache[n];if(!p[h])return null;
+  const bin=atob(p[h]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return AUD.urls[h]=URL.createObjectURL(new Blob([u],{type:"audio/mpeg"}));}
+function audPlay(text,rate){return new Promise(async(res,rej)=>{try{const h=afnv(text);const src=await audSrc(h);if(!src)return rej("nosrc");const a=audEl();let done=false;
+  const fin=ok=>{if(done)return;done=true;a.onended=a.onerror=a.onpause=null;ok?res():rej("err");};
+  a.onended=()=>fin(true);a.onerror=()=>fin(false);a.src=src;a.playbackRate=Math.max(.6,Math.min(1.5,(rate||.9)/.95));
+  a.onpause=()=>{if(!a.ended)setTimeout(()=>fin(true),50);};const pr=a.play();if(pr&&pr.catch)pr.catch(()=>fin(false));}catch(e){rej(e);}});}
+function audHas(text){return !!(AUD.h&&AUD.h.has(afnv(String(text).replace(/_{2,}/g,"blank"))));}
+function audStop(){try{if(AUD.el&&!AUD.el.paused)AUD.el.pause();}catch(e){}}
+
+function speakP(text,rate=.9){const t=String(text).replace(/_{2,}/g,"blank");if(audHas(t)){try{if(synth&&(synth.speaking||synth.pending))synth.cancel();}catch(e){}return audPlay(t,rate).catch(()=>speakTTS(t,rate));}return speakTTS(t,rate);}
+function speakTTS(text,rate=.9){audStop();text=String(text).replace(/_{2,}/g,"blank");
   return new Promise(res=>{let done=false;const tm=setTimeout(()=>fin(),1800+text.length*95/rate);function fin(){if(done)return;done=true;clearTimeout(tm);res();}
     const viaTTS=()=>{if(tts)tts.speak(text,{language:"en",rate:Math.min(1.5,Math.max(.7,rate))}).then(fin,fin);};
     if(synth&&(enVoice||!tts)){try{const busy=synth.speaking||synth.pending;if(busy)synth.cancel();const u=new SpeechSynthesisUtterance(text);KEEP_U=u;let started=false;
@@ -1610,7 +1630,7 @@ function speakP(text,rate=.9){text=String(text).replace(/_{2,}/g,"blank");
     if(tts){tts.speak(text,{language:"en",rate:Math.min(1.5,Math.max(.7,rate))}).then(fin,fin);}});}
 let KEEP_U=null;
 function speak(text,btn){if(btn){btn.classList.add("speaking");setTimeout(()=>btn.classList.remove("speaking"),1400);}speakP(text);}
-function hush(){try{if(synth)synth.cancel();}catch(e){}try{if(tts)tts.stop();}catch(e){}}
+function hush(){audStop();try{if(synth)synth.cancel();}catch(e){}try{if(tts)tts.stop();}catch(e){}}
 const SPK_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const MIC_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const sayBtn=(t,label)=>`<button class="say" data-say="${esc(t)}" aria-label="Escuchar ${esc(label||t)}">${SPK_I}</button>`;
